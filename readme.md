@@ -33,6 +33,14 @@ authorized-testing reference, or correct an inaccurate command or explanation.
 Please keep examples safe, clearly state their scope, and include the legal and
 ethical considerations relevant to the tool or technique.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines,
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community standards, and
+[SECURITY.md](SECURITY.md) to report security issues.
+
 ## Author
 
 Created and maintained by [Taha](https://github.com/taha123618).
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

@@ -26,6 +26,11 @@ directory discovery.
 - [Feroxbuster](brute-forcing/feroxbuster.md) - Recursive content discovery
 - [Tool comparison](brute-forcing/comparison.md) - FFUF, Gobuster, and Feroxbuster
 
+### SOC analysis
+
+- [SOC guides](soc-analysis/) - Alert triage, log analysis, SIEM investigation,
+  threat hunting, incident response, and evidence handling
+
 ## Contributing
 
 Contributions are welcome. You can improve an existing guide, add a new

@@ -14,6 +14,7 @@ directory discovery.
 
 ### Networking and packet analysis
 
+- [Linux](Linux.md) - Linux commands for cybersecurity engineers
 - [Nmap](nmap.md) - Network discovery and security auditing
 - [Netcat](Netcat.md) - TCP/UDP connections, listeners, transfers, and debugging
 - [Wireshark](Wireshark.md) - Packet capture and protocol analysis

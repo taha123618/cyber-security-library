@@ -49,10 +49,10 @@ Print the installed Velociraptor version and exit.
 
 ## Recommended workflow
 
-1. Follow the case acquisition plan and document evidence custody.
-2. Verify hashes and use forensic copies rather than original evidence.
-3. Record tool version, plugins, symbols, and processing options.
-4. Correlate results with independent evidence and document uncertainty.
+1. Confirm endpoint IDs, collection artifacts, and the incident authority before scheduling any collection.
+2. Use a reviewed, time-bounded collection with a dedicated role; test the artifact on a lab endpoint first.
+3. Monitor endpoint impact and collection status, stopping if scope or system health deviates from plan.
+4. Hash and restrict collected data, correlate it with other evidence, and remove temporary access under the response plan.
 
 ## Requirements and dependencies
 

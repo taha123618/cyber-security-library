@@ -43,10 +43,10 @@ Open a test project after a CI analysis and review one finding with its source l
 
 ## Recommended workflow
 
-1. Pin tool, rules, and vulnerability database versions in CI.
-2. Run checks against the intended repository or build artifact.
-3. Triage findings with developers and track suppressions with rationale.
-4. Protect logs and verify the same commit/artifact through remediation.
+1. Bind the project to the correct repository and branch and confirm the language analyzer configuration.
+2. Run analysis in CI using a scoped token stored in the pipeline secret manager.
+3. Review new issues and quality-gate failures with developers, separating security findings from maintainability metrics.
+4. Confirm the gate on the exact merge commit and restrict project permissions and retention to organizational policy.
 
 ## Requirements and dependencies
 

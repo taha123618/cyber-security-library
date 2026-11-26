@@ -58,10 +58,10 @@ caplet; this guide does not provide traffic interception commands.
 
 ## Recommended workflow
 
-1. Confirm the authorized interface, network, filter, and capture window.
-2. Use the narrowest collection scope that answers the question.
-3. Record timestamps, interface, tool version, and capture settings.
-4. Protect captures and analyze them on an approved workstation.
+1. Select a dedicated lab interface and disable unrelated modules before starting a session.
+2. Review the chosen module's packet and state-changing behavior with the network owner.
+3. Capture only the telemetry needed for the test and watch for unexpected traffic or service impact.
+4. Stop the session, restore the lab topology, and document module settings and sanitized evidence.
 
 ## Requirements and dependencies
 

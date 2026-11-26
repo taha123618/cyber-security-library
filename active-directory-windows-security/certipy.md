@@ -65,10 +65,10 @@ does not include certificate abuse or credential-access procedures.
 
 ## Recommended workflow
 
-1. Obtain directory-owner approval and define the exact collection scope.
-2. Use approved test identities and a compatible tool version.
-3. Store collected graphs and endpoint output in access-controlled case storage.
-4. Validate findings with identity owners and track least-privilege remediation.
+1. Confirm which AD CS hosts, templates, and test identities are in scope with the PKI owner.
+2. Use the approved discovery workflow to inventory template settings; do not attempt certificate abuse.
+3. Compare observed settings with the organization's certificate issuance baseline.
+4. Have PKI owners remediate and verify the specific configuration change, then record the tool version and evidence.
 
 ## Requirements and dependencies
 

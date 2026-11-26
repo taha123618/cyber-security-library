@@ -65,10 +65,10 @@ generates requests.
 
 ## Recommended workflow
 
-1. Use an owned staging app or an explicitly approved target.
-2. Set authentication, scope, request limits, and a stop condition.
-3. Start with passive/manual checks; enable active tests only when approved.
-4. Reproduce findings safely and report affected routes with minimal data.
+1. Use an approved URL list and decide whether redirects or virtual hosts are within scope.
+2. Start with conservative identification settings and avoid probing unrelated linked destinations.
+3. Treat fingerprints as version clues with confidence levels, not as vulnerability confirmation.
+4. Validate technology ownership with application teams and use approved scanners for any separately authorized testing.
 
 ## Requirements and dependencies
 

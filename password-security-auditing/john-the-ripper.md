@@ -49,10 +49,10 @@ List hash formats supported by the installed John the Ripper build.
 
 ## Recommended workflow
 
-1. Confirm written authorization and use approved offline test material.
-2. Set the permitted scope and protect hash inputs and recovered results.
-3. Measure results against the agreed password policy, not individual users.
-4. Report aggregate findings and follow the credential-handling procedure.
+1. Establish that the hash file is synthetic or explicitly approved and stored in a restricted location.
+2. Confirm the format and tool build, then begin with a bounded policy-validation test.
+3. Triage only aggregate outcomes and false matches; never move recovered secrets into tickets or chat.
+4. Preserve sanitized methodology, rotate any real credential discovered through approved channels, and remove temporary files.
 
 ## Requirements and dependencies
 

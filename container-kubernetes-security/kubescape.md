@@ -63,10 +63,10 @@ findings in the context of admission policies and deployment configuration.
 
 ## Recommended workflow
 
-1. Select the correct cluster, namespace, image digest, and policy version.
-2. Review required permissions and use a test cluster when possible.
-3. Capture tool version, benchmark/framework, and relevant configuration.
-4. Prioritize fixes with platform owners and re-test the same artifact or cluster.
+1. Decide whether the review covers local manifests, a rendered deployment, or a live cluster; record the exact artifact or context.
+2. Select the framework and controls that match the Kubernetes version and organizational policy.
+3. Review each finding with the workload owner, checking whether the manifest is actually deployed and whether a compensating control exists.
+4. Scan the corrected manifests or approved cluster again and retain the framework and tool versions with the result.
 
 ## Requirements and dependencies
 

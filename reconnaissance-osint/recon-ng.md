@@ -60,10 +60,10 @@ documentation, confirm the provider terms, and check the organization scope.
 
 ## Recommended workflow
 
-1. Confirm written scope and approved organization identifiers.
-2. Review sources, API terms, and collection mode before execution.
-3. Record time, version, source provenance, and limitations.
-4. Validate results with asset owners before any follow-on testing.
+1. Create a separate workspace for the approved assessment and record the target scope.
+2. Review module inputs, network behavior, and provider terms before enabling a module or adding an API key.
+3. Run only the modules needed for the question, preserving source and timestamp metadata.
+4. Export a minimal report, protect credentials and results, and remove the workspace when retention expires.
 
 ## Requirements and dependencies
 

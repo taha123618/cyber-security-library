@@ -43,10 +43,10 @@ Create a scan for an owned test domain using approved passive sources. Review th
 
 ## Recommended workflow
 
-1. Confirm written scope and approved organization identifiers.
-2. Review sources, API terms, and collection mode before execution.
-3. Record time, version, source provenance, and limitations.
-4. Validate results with asset owners before any follow-on testing.
+1. Select a target identifier that the organization owns and review which modules will query external sources.
+2. Disable modules that exceed scope or terms, and configure API keys through the application's protected settings.
+3. Review source provenance and confidence for each finding; deduplicate before comparing with the asset inventory.
+4. Export a scoped report, protect it as sensitive reconnaissance data, and verify discoveries with asset owners.
 
 ## Requirements and dependencies
 

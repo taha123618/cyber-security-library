@@ -52,10 +52,10 @@ request limits.
 
 ## Recommended workflow
 
-1. Use an owned staging app or an explicitly approved target.
-2. Set authentication, scope, request limits, and a stop condition.
-3. Start with passive/manual checks; enable active tests only when approved.
-4. Reproduce findings safely and report affected routes with minimal data.
+1. Import the staging application definition and confirm the context includes only approved hosts.
+2. Start with a passive scan or manual proxy review and verify authentication using a test account.
+3. Schedule active scans only after agreeing on strength, duration, and request limits with the owner.
+4. Triage alerts manually, export a sanitized report, and repeat the same scoped test after remediation.
 
 ## Requirements and dependencies
 

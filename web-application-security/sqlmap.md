@@ -57,10 +57,10 @@ documentation only within an explicitly approved lab plan.
 
 ## Recommended workflow
 
-1. Use an owned staging app or an explicitly approved target.
-2. Set authentication, scope, request limits, and a stop condition.
-3. Start with passive/manual checks; enable active tests only when approved.
-4. Reproduce findings safely and report affected routes with minimal data.
+1. Use a disposable training application or a staging endpoint explicitly approved for injection testing.
+2. Review request contents and select a single known test parameter; avoid broad crawling or data extraction.
+3. Confirm suspected behavior with application logs and a minimal proof that does not retrieve real records.
+4. Stop after validation, share sanitized evidence with the application owner, and retest after the fix.
 
 ## Requirements and dependencies
 

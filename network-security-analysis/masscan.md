@@ -64,10 +64,10 @@ approved written scope and network-owner-approved packet rate.
 
 ## Recommended workflow
 
-1. Confirm the authorized interface, network, filter, and capture window.
-2. Use the narrowest collection scope that answers the question.
-3. Record timestamps, interface, tool version, and capture settings.
-4. Protect captures and analyze them on an approved workstation.
+1. Confirm every included address is owned or explicitly authorized and exclude all out-of-scope ranges.
+2. Agree on a conservative rate, scan window, and emergency stop contact with network operations.
+3. Validate a small approved scope first, then compare discoveries with the asset inventory.
+4. Reconcile results with service owners and retain only the necessary scan evidence; do not treat discovery as vulnerability confirmation.
 
 ## Requirements and dependencies
 

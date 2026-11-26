@@ -18,6 +18,25 @@ password auditing, DevSecOps, and SOC workflows.
 - [Cybersecurity tools catalog](cybersecurity-tools.md) - Common professional
   tools organized by workflow, with official setup and documentation links
 
+### Cybersecurity tool categories
+
+The catalog links to the individual tool guides in each category:
+
+- [Reconnaissance and OSINT](cybersecurity-tools.md#reconnaissance-and-osint)
+- [Web application security and content discovery](cybersecurity-tools.md#web-application-security)
+- [Network security and analysis](cybersecurity-tools.md#network-security-and-analysis)
+- [Vulnerability assessment](cybersecurity-tools.md#vulnerability-assessment)
+- [Exploitation and validation](cybersecurity-tools.md#exploitation-and-validation)
+- [Active Directory and Windows security](cybersecurity-tools.md#active-directory-and-windows-security)
+- [Cloud security](cybersecurity-tools.md#cloud-security)
+- [Container and Kubernetes security](cybersecurity-tools.md#container-and-kubernetes-security)
+- [Digital forensics and incident response](cybersecurity-tools.md#digital-forensics-and-incident-response)
+- [Threat intelligence and malware analysis](cybersecurity-tools.md#threat-intelligence-and-malware-analysis)
+- [Password security and auditing](cybersecurity-tools.md#password-security-and-auditing)
+- [Wireless security](cybersecurity-tools.md#wireless-security)
+- [DevSecOps and security automation](cybersecurity-tools.md#devsecops-and-security-automation)
+- [SOC and detection platforms](cybersecurity-tools.md#soc-and-detection-platforms)
+
 ### Networking and packet analysis
 
 - [Linux](Linux.md) - Linux commands for cybersecurity engineers

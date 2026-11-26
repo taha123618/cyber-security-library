@@ -65,10 +65,10 @@ validate against authoritative inventory before treating data as current.
 
 ## Recommended workflow
 
-1. Confirm written scope and approved organization identifiers.
-2. Review sources, API terms, and collection mode before execution.
-3. Record time, version, source provenance, and limitations.
-4. Validate results with asset owners before any follow-on testing.
+1. Confirm that the query terms refer only to approved organization assets and review account/API limits.
+2. Use search results as third-party observations, not proof that a service is currently reachable or vulnerable.
+3. Record query time and result provenance, then validate candidate assets through the organization's inventory.
+4. Report exposure to the service owner before any active follow-up; never attempt access based solely on a search result.
 
 ## Requirements and dependencies
 

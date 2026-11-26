@@ -52,10 +52,10 @@ offline. Do not use it to create guesses for live accounts or services.
 
 ## Recommended workflow
 
-1. Confirm written authorization and use approved offline test material.
-2. Set the permitted scope and protect hash inputs and recovered results.
-3. Measure results against the agreed password policy, not individual users.
-4. Report aggregate findings and follow the credential-handling procedure.
+1. Use only an approved organization-owned site or a supplied offline document set as source material.
+2. Set conservative crawl depth and page limits, and check robots, privacy, and service-owner requirements.
+3. Review and minimize the generated list; do not combine it with real user accounts or expose it in shared logs.
+4. Use aggregate results only in a policy-approved password audit and securely delete temporary wordlists afterward.
 
 ## Requirements and dependencies
 

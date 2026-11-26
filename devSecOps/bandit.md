@@ -64,10 +64,10 @@ filters in consultation with the team's triage policy.
 
 ## Recommended workflow
 
-1. Pin tool, rules, and vulnerability database versions in CI.
-2. Run checks against the intended repository or build artifact.
-3. Triage findings with developers and track suppressions with rationale.
-4. Protect logs and verify the same commit/artifact through remediation.
+1. Define the Python source paths and exclude generated or vendored files using reviewed project configuration.
+2. Run Bandit in a local or CI job pinned to the team's supported version and baseline.
+3. Review findings in context, prioritize reachable security-sensitive code, and justify any suppression with an owner.
+4. Re-run on the same commit after the fix and retain machine-readable results with the build.
 
 ## Requirements and dependencies
 

@@ -50,10 +50,10 @@ the approved scope rather than copying parameters from an unrelated environment.
 
 ## Recommended workflow
 
-1. Obtain directory-owner approval and define the exact collection scope.
-2. Use approved test identities and a compatible tool version.
-3. Store collected graphs and endpoint output in access-controlled case storage.
-4. Validate findings with identity owners and track least-privilege remediation.
+1. Obtain directory-owner approval for the collector, data categories, identity, and collection window.
+2. Select the least expansive collection mode that answers the review question and validate its impact in a lab first.
+3. Transfer the resulting archive through approved case storage; avoid public shares and unmanaged endpoints.
+4. Import only into the approved BloodHound workspace, review data freshness, and remove temporary collection artifacts under retention policy.
 
 ## Requirements and dependencies
 

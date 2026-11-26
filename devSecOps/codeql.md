@@ -67,10 +67,10 @@ runner.
 
 ## Recommended workflow
 
-1. Pin tool, rules, and vulnerability database versions in CI.
-2. Run checks against the intended repository or build artifact.
-3. Triage findings with developers and track suppressions with rationale.
-4. Protect logs and verify the same commit/artifact through remediation.
+1. Confirm the repository language, build method, and supported CodeQL query suite.
+2. Create the database from the intended commit using the documented CI or local workflow; verify the build completed for compiled languages.
+3. Triage alerts with source and data-flow context, deduplicating inherited or generated-code results.
+4. Test fixes on the same branch and preserve query-suite and database provenance with SARIF results.
 
 ## Requirements and dependencies
 

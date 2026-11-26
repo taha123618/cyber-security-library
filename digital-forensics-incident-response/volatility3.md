@@ -65,10 +65,10 @@ case workspace. Symbol downloads may occur depending on the image and plugin.
 
 ## Recommended workflow
 
-1. Follow the case acquisition plan and document evidence custody.
-2. Verify hashes and use forensic copies rather than original evidence.
-3. Record tool version, plugins, symbols, and processing options.
-4. Correlate results with independent evidence and document uncertainty.
+1. Hash the acquired memory image and record host, acquisition time, and acquisition tool before analysis.
+2. Identify the operating-system build and use the matching symbol support; start with documented identification and listing plugins.
+3. Correlate process, module, and network observations with endpoint logs and acquisition context.
+4. Preserve plugin names, versions, output, and uncertainty in the case record; never treat one artifact as conclusive alone.
 
 ## Requirements and dependencies
 

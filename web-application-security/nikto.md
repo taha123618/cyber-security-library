@@ -63,10 +63,10 @@ Review request volume and stop the test if service health changes.
 
 ## Recommended workflow
 
-1. Use an owned staging app or an explicitly approved target.
-2. Set authentication, scope, request limits, and a stop condition.
-3. Start with passive/manual checks; enable active tests only when approved.
-4. Reproduce findings safely and report affected routes with minimal data.
+1. Select a staging server or specifically authorized host and coordinate the test window with its owner.
+2. Review the requested checks and keep request volume within the agreed service limit.
+3. Correlate reported paths and headers with server configuration; avoid exposing retrieved content in reports.
+4. Verify hardening changes with the owner and record the Nikto version and scan scope.
 
 ## Requirements and dependencies
 

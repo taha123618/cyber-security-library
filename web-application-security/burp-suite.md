@@ -44,10 +44,10 @@ Browse an owned staging application through the configured proxy and review one 
 
 ## Recommended workflow
 
-1. Use an owned staging app or an explicitly approved target.
-2. Set authentication, scope, request limits, and a stop condition.
-3. Start with passive/manual checks; enable active tests only when approved.
-4. Reproduce findings safely and report affected routes with minimal data.
+1. Create a dedicated project and configure browser proxying only for the authorized test application.
+2. Add explicit scope boundaries and exclude third-party hosts before recording traffic.
+3. Begin with manual review and passive observations; enable active testing only after written approval.
+4. Save a sanitized project/report, remove session secrets, and verify fixes against the same in-scope route.
 
 ## Requirements and dependencies
 

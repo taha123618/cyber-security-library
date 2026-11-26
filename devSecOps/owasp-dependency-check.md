@@ -53,10 +53,10 @@ the configured data sources and protect reports before sharing them.
 
 ## Recommended workflow
 
-1. Pin tool, rules, and vulnerability database versions in CI.
-2. Run checks against the intended repository or build artifact.
-3. Triage findings with developers and track suppressions with rationale.
-4. Protect logs and verify the same commit/artifact through remediation.
+1. Point the scanner at the project manifests or build output that represents the release.
+2. Update and cache vulnerability data through the approved CI process, accounting for feed update time.
+3. Review dependency matches and evidence; suppress only verified false positives with a reason and review date.
+4. Compare reports across the same branch and scanner/database versions, then confirm resolved components in the rebuilt artifact.
 
 ## Requirements and dependencies
 

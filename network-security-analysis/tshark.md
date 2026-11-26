@@ -59,10 +59,10 @@ output because it may reveal internal hostnames.
 
 ## Recommended workflow
 
-1. Confirm the authorized interface, network, filter, and capture window.
-2. Use the narrowest collection scope that answers the question.
-3. Record timestamps, interface, tool version, and capture settings.
-4. Protect captures and analyze them on an approved workstation.
+1. Decide whether the task needs live capture or offline analysis of an existing capture.
+2. For live capture, confirm interface, filter, duration, and approved storage before collection.
+3. Use display filters and selected fields to keep analysis reproducible; record the TShark and Wireshark versions.
+4. Save derived output separately from the original capture and validate conclusions in a packet-aware GUI when useful.
 
 ## Requirements and dependencies
 

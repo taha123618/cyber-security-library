@@ -60,10 +60,10 @@ format and store the SBOM with the exact source revision or image digest.
 
 ## Recommended workflow
 
-1. Pin tool, rules, and vulnerability database versions in CI.
-2. Run checks against the intended repository or build artifact.
-3. Triage findings with developers and track suppressions with rationale.
-4. Protect logs and verify the same commit/artifact through remediation.
+1. Select the exact source directory, image digest, or archive that corresponds to a build.
+2. Generate the SBOM in the format required by the downstream inventory or vulnerability platform.
+3. Check that expected packages and package metadata are present; record Syft version and source identity.
+4. Store the SBOM beside the immutable build artifact and regenerate it after dependency or image changes.
 
 ## Requirements and dependencies
 

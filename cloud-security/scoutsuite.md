@@ -65,10 +65,10 @@ documented provider command.
 
 ## Recommended workflow
 
-1. Confirm tenant/account IDs, regions, services, and owner approval.
-2. Use short-lived, read-only credentials wherever supported.
-3. Review requested permissions and data handling before collection.
-4. Validate findings with service owners and remove temporary access after use.
+1. Select the provider and account from the approved asset inventory, then verify the active identity.
+2. Review the provider-specific permissions and report destination before collection.
+3. Use the generated report to inspect service sections and validate each configuration observation with its owner.
+4. Retain the report under the case policy and compare only equivalent provider scopes and tool versions.
 
 ## Requirements and dependencies
 

@@ -65,10 +65,10 @@ finding against the deployment context and the policy version used.
 
 ## Recommended workflow
 
-1. Confirm tenant/account IDs, regions, services, and owner approval.
-2. Use short-lived, read-only credentials wherever supported.
-3. Review requested permissions and data handling before collection.
-4. Validate findings with service owners and remove temporary access after use.
+1. Identify the IaC directories, frameworks, and policy baseline used by the build.
+2. Run the same pinned Checkov version locally and in CI against the reviewed commit.
+3. Trace each finding to its source resource and policy; document narrowly scoped exceptions with an owner and expiry.
+4. Verify the corrected plan or manifest in CI before deployment, rather than treating a passing scan as proof of cloud runtime posture.
 
 ## Requirements and dependencies
 

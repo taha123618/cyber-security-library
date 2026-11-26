@@ -75,10 +75,10 @@ Treat the output as sensitive inventory data.
 
 ## Recommended workflow
 
-1. Confirm written scope and approved organization identifiers.
-2. Review sources, API terms, and collection mode before execution.
-3. Record time, version, source provenance, and limitations.
-4. Validate results with asset owners before any follow-on testing.
+1. Provide only organization-owned root domains and configure passive sources required by the assessment.
+2. Check provider configuration, rate limits, and API-key storage before collection.
+3. Normalize output and compare discoveries with DNS and asset-owner records; a discovered name is not authorization to scan it.
+4. Archive a dated, access-controlled result and compare later runs for changes.
 
 ## Requirements and dependencies
 

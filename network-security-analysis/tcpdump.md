@@ -65,10 +65,10 @@ filter to further narrow any approved collection and secure any PCAP output.
 
 ## Recommended workflow
 
-1. Confirm the authorized interface, network, filter, and capture window.
-2. Use the narrowest collection scope that answers the question.
-3. Record timestamps, interface, tool version, and capture settings.
-4. Protect captures and analyze them on an approved workstation.
+1. Select the interface and capture filter from the incident question; verify the approved capture window.
+2. Limit packet volume and duration, and use rotation or snap length where appropriate for the case.
+3. Record interface, filter, timestamps, and capture host, then hash the capture before transfer.
+4. Analyze a working copy offline and protect payloads that may contain personal or authentication data.
 
 ## Requirements and dependencies
 

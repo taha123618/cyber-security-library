@@ -51,10 +51,10 @@ capture nearby third-party networks.
 
 ## Recommended workflow
 
-1. Obtain network-owner approval and identify the lab radios and channels.
-2. Begin with passive observation; use active checks only when specifically approved.
-3. Record adapter, driver, location, time, and test configuration.
-4. Protect captures and stop immediately if unrelated users or networks are observed.
+1. Confirm adapter and regulatory domain support, then use a dedicated monitor interface approved for the site.
+2. Configure only the channels and capture duration needed for the authorized survey.
+3. Label observations with location and time while minimizing collection of unrelated device identifiers.
+4. Review coverage and sensor health, secure captures, and delete or aggregate personal identifiers per policy.
 
 ## Requirements and dependencies
 

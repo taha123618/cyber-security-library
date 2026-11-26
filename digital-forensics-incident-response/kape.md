@@ -51,10 +51,10 @@ because source and destination choices affect evidence integrity.
 
 ## Recommended workflow
 
-1. Follow the case acquisition plan and document evidence custody.
-2. Verify hashes and use forensic copies rather than original evidence.
-3. Record tool version, plugins, symbols, and processing options.
-4. Correlate results with independent evidence and document uncertainty.
+1. Choose collection targets and processing modules based on the case question; inspect their definitions before execution.
+2. Verify the source endpoint or forensic copy, destination capacity, and authorization for each artifact category.
+3. Record KAPE, target, and module versions plus start/end times; hash and secure the resulting collection.
+4. Process only a case copy and document artifacts that were unavailable, changed, or excluded.
 
 ## Requirements and dependencies
 

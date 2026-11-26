@@ -70,10 +70,10 @@ only templates reviewed for that app, and follow the approved test plan.
 
 ## Recommended workflow
 
-1. Use an owned staging app or an explicitly approved target.
-2. Set authentication, scope, request limits, and a stop condition.
-3. Start with passive/manual checks; enable active tests only when approved.
-4. Reproduce findings safely and report affected routes with minimal data.
+1. Limit the target list to approved staging assets and inspect the chosen templates before execution.
+2. Pin template and engine versions, set conservative request limits, and exclude intrusive checks unless separately approved.
+3. Review match evidence and response context manually; a template match is a lead, not proof of impact.
+4. Re-test a remediation with the same non-destructive template and retain sanitized output.
 
 ## Requirements and dependencies
 

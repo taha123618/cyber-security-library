@@ -62,10 +62,10 @@ each reported control with the cluster owner before remediation.
 
 ## Recommended workflow
 
-1. Select the correct cluster, namespace, image digest, and policy version.
-2. Review required permissions and use a test cluster when possible.
-3. Capture tool version, benchmark/framework, and relevant configuration.
-4. Prioritize fixes with platform owners and re-test the same artifact or cluster.
+1. Match the benchmark profile to the Kubernetes distribution, version, and node role; managed services may require a provider profile.
+2. Confirm how the selected execution method reads host and cluster configuration, and obtain only the required access.
+3. Review failed, skipped, and manual controls separately with the platform owner instead of treating every status as a confirmed exposure.
+4. Track approved configuration changes and rerun the same benchmark profile to verify results.
 
 ## Requirements and dependencies
 

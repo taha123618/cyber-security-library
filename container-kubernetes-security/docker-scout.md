@@ -64,10 +64,10 @@ image, and database freshness with the build owner.
 
 ## Recommended workflow
 
-1. Select the correct cluster, namespace, image digest, and policy version.
-2. Review required permissions and use a test cluster when possible.
-3. Capture tool version, benchmark/framework, and relevant configuration.
-4. Prioritize fixes with platform owners and re-test the same artifact or cluster.
+1. Identify the exact image digest and build pipeline artifact to assess; avoid relying on a mutable tag alone.
+2. Generate or inspect the image's component inventory and vulnerability findings using the pinned Scout version.
+3. Prioritize fixable base-image and dependency updates with maintainers, checking exploitability and policy context.
+4. Rebuild the image, compare results for the new digest, and attach the report to the release record.
 
 ## Requirements and dependencies
 

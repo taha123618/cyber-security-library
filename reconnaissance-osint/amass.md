@@ -62,10 +62,10 @@ with `amass enum --help` for the installed release.
 
 ## Recommended workflow
 
-1. Confirm written scope and approved organization identifiers.
-2. Review sources, API terms, and collection mode before execution.
-3. Record time, version, source provenance, and limitations.
-4. Validate results with asset owners before any follow-on testing.
+1. Start with the organization's approved root domains and select passive sources appropriate to the collection policy.
+2. Record configured providers, API quotas, and whether active DNS resolution is enabled.
+3. Normalize and deduplicate results, then validate ownership and freshness against authoritative inventory.
+4. Schedule a comparable follow-up run and review only meaningful asset changes with owners.
 
 ## Requirements and dependencies
 

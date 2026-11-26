@@ -57,10 +57,10 @@ not attribution or proof of maliciousness.
 
 ## Recommended workflow
 
-1. Follow the case acquisition plan and document evidence custody.
-2. Verify hashes and use forensic copies rather than original evidence.
-3. Record tool version, plugins, symbols, and processing options.
-4. Correlate results with independent evidence and document uncertainty.
+1. Define the detection objective and write a narrowly scoped rule with a unique, descriptive name.
+2. Test the rule against known-positive and known-negative samples in an isolated test corpus.
+3. Review performance and false positives before enabling scheduled or endpoint-wide scanning.
+4. Version the rule, record sample hashes and test results, and monitor detections after deployment.
 
 ## Requirements and dependencies
 

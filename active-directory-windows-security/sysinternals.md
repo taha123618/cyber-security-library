@@ -59,10 +59,10 @@ disable entries before preserving evidence and confirming ownership.
 
 ## Recommended workflow
 
-1. Obtain directory-owner approval and define the exact collection scope.
-2. Use approved test identities and a compatible tool version.
-3. Store collected graphs and endpoint output in access-controlled case storage.
-4. Validate findings with identity owners and track least-privilege remediation.
+1. Download utilities from Microsoft's official distribution and verify publisher/signature before use.
+2. Select the smallest utility set for the triage question (for example, process, autorun, or TCP connection inventory).
+3. Record host, time, utility version, and acquisition method; preserve output as case evidence.
+4. Correlate results with endpoint telemetry and approved baselines before declaring a finding.
 
 ## Requirements and dependencies
 

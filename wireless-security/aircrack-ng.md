@@ -62,10 +62,10 @@ capture and document its source, adapter, and analysis version.
 
 ## Recommended workflow
 
-1. Obtain network-owner approval and identify the lab radios and channels.
-2. Begin with passive observation; use active checks only when specifically approved.
-3. Record adapter, driver, location, time, and test configuration.
-4. Protect captures and stop immediately if unrelated users or networks are observed.
+1. Define the approved wireless test objective and isolate the lab AP and client devices.
+2. Verify adapter, driver, channel, and capture integrity before interpreting any results.
+3. Use supplied lab captures to assess configuration and document limitations without targeting nearby networks.
+4. Share aggregate recommendations with the network owner, securely remove captures, and verify changes in the lab.
 
 ## Requirements and dependencies
 

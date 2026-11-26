@@ -62,10 +62,10 @@ exclusions narrow and document the reason for each exception.
 
 ## Recommended workflow
 
-1. Pin tool, rules, and vulnerability database versions in CI.
-2. Run checks against the intended repository or build artifact.
-3. Triage findings with developers and track suppressions with rationale.
-4. Protect logs and verify the same commit/artifact through remediation.
+1. Choose a maintained ruleset that matches the languages and frameworks in the repository.
+2. Run Semgrep against the intended source revision locally or in a pinned CI environment.
+3. Inspect the matched code and rule rationale; tune project rules or suppressions only with reviewable justification.
+4. Re-run the same ruleset after remediation and keep rule/version metadata with the result.
 
 ## Requirements and dependencies
 

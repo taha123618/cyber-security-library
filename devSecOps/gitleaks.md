@@ -64,10 +64,10 @@ or rewriting a commit to invalidate it.
 
 ## Recommended workflow
 
-1. Pin tool, rules, and vulnerability database versions in CI.
-2. Run checks against the intended repository or build artifact.
-3. Triage findings with developers and track suppressions with rationale.
-4. Protect logs and verify the same commit/artifact through remediation.
+1. Decide whether the change requires a working-tree scan, a commit scan, or a full-history review.
+2. Run the pinned ruleset in pre-commit or CI with redaction enabled for shared logs.
+3. Treat a confirmed credential as exposed: rotate it and investigate access before considering repository cleanup.
+4. Re-scan the affected history and record any allowlist entry with a narrow pattern, justification, and owner.
 
 ## Requirements and dependencies
 

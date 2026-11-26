@@ -49,10 +49,10 @@ scan command only after verifying the account, permissions, and scope.
 
 ## Recommended workflow
 
-1. Confirm tenant/account IDs, regions, services, and owner approval.
-2. Use short-lived, read-only credentials wherever supported.
-3. Review requested permissions and data handling before collection.
-4. Validate findings with service owners and remove temporary access after use.
+1. Confirm the supported provider, assessment account, and collection permissions with the cloud owner.
+2. Use the documented installation and configuration for a read-only assessment identity; avoid embedding secrets in scripts.
+3. Classify results by cloud resource and control, then verify them against current provider configuration.
+4. Track changes with service owners and rerun the same scoped checks; note feed and tool versions when comparing reports.
 
 ## Requirements and dependencies
 

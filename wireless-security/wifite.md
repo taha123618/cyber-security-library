@@ -55,10 +55,10 @@ capturing real credentials.
 
 ## Recommended workflow
 
-1. Obtain network-owner approval and identify the lab radios and channels.
-2. Begin with passive observation; use active checks only when specifically approved.
-3. Record adapter, driver, location, time, and test configuration.
-4. Protect captures and stop immediately if unrelated users or networks are observed.
+1. Restrict use to a shielded lab containing only test access points and clients.
+2. Verify the adapter and driver in advance and review the tool's automatic actions before starting.
+3. Monitor the lab continuously and stop if any external network or unintended client is detected.
+4. Preserve only sanitized test evidence, reset the lab, and document that automated results require manual confirmation.
 
 ## Requirements and dependencies
 

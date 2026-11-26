@@ -57,10 +57,10 @@ with a written scope, maintenance window, and stop procedure.
 
 ## Recommended workflow
 
-1. Select the correct cluster, namespace, image digest, and policy version.
-2. Review required permissions and use a test cluster when possible.
-3. Capture tool version, benchmark/framework, and relevant configuration.
-4. Prioritize fixes with platform owners and re-test the same artifact or cluster.
+1. Use a disposable cluster whenever possible; otherwise get written approval for the exact endpoint, mode, and time window.
+2. Review the selected mode and probes against the cluster owner's change and monitoring plans before execution.
+3. Stop on unexpected service impact and preserve only the minimum output needed to validate a finding.
+4. Confirm each observation with the cluster owner, remove temporary resources, and document that a point-in-time result does not certify cluster security.
 
 ## Requirements and dependencies
 

@@ -64,10 +64,10 @@ region, and the exact syntax documented by the installed release.
 
 ## Recommended workflow
 
-1. Confirm tenant/account IDs, regions, services, and owner approval.
-2. Use short-lived, read-only credentials wherever supported.
-3. Review requested permissions and data handling before collection.
-4. Validate findings with service owners and remove temporary access after use.
+1. Confirm provider, account or tenant identifier, regions, and the control packs approved for review.
+2. Validate the selected short-lived identity and its read-only permissions before starting an assessment.
+3. Review findings by control and resource owner; distinguish failed checks from checks skipped due to permissions or unsupported services.
+4. Export a protected report, track owner-approved remediation, and compare results after the next scheduled assessment.
 
 ## Requirements and dependencies
 

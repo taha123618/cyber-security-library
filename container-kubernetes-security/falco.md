@@ -59,10 +59,10 @@ intended output without enabling unreviewed rules.
 
 ## Recommended workflow
 
-1. Select the correct cluster, namespace, image digest, and policy version.
-2. Review required permissions and use a test cluster when possible.
-3. Capture tool version, benchmark/framework, and relevant configuration.
-4. Prioritize fixes with platform owners and re-test the same artifact or cluster.
+1. Choose a supported driver or eBPF backend for the host kernel and container runtime, then validate it in a test cluster.
+2. Load a reviewed rule set and route alerts to a test destination before enabling production coverage.
+3. Generate documented benign test events and confirm expected alerts, timestamps, and host/container identity.
+4. Tune noisy rules with detection owners, monitor event drops and resource use, and roll out configuration changes gradually.
 
 ## Requirements and dependencies
 

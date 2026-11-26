@@ -55,10 +55,10 @@ unchanged.
 
 ## Recommended workflow
 
-1. Follow the case acquisition plan and document evidence custody.
-2. Verify hashes and use forensic copies rather than original evidence.
-3. Record tool version, plugins, symbols, and processing options.
-4. Correlate results with independent evidence and document uncertainty.
+1. Open a case with the approved case identifier and examiner details before adding evidence.
+2. Verify the source image hash, create a working copy, and choose only the ingest modules relevant to the question.
+3. Review artifacts in context and document module errors, time-zone assumptions, and timeline filters.
+4. Export a report to approved evidence storage and verify that the source image remains unchanged.
 
 ## Requirements and dependencies
 

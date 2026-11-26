@@ -50,10 +50,10 @@ Print the installed mmls version and exit.
 
 ## Recommended workflow
 
-1. Follow the case acquisition plan and document evidence custody.
-2. Verify hashes and use forensic copies rather than original evidence.
-3. Record tool version, plugins, symbols, and processing options.
-4. Correlate results with independent evidence and document uncertainty.
+1. Work from a verified forensic image and record its hash and partition layout.
+2. Identify the file system and partition offsets before selecting file or timeline analysis operations.
+3. Export artifacts to a separate case directory while preserving metadata and documenting any parser errors.
+4. Corroborate timestamps and deleted-file observations with other evidence, noting time-zone and file-system limitations.
 
 ## Requirements and dependencies
 

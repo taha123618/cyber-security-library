@@ -42,10 +42,10 @@ In a test project, submit a non-sensitive SBOM and review the resulting componen
 
 ## Recommended workflow
 
-1. Pin tool, rules, and vulnerability database versions in CI.
-2. Run checks against the intended repository or build artifact.
-3. Triage findings with developers and track suppressions with rationale.
-4. Protect logs and verify the same commit/artifact through remediation.
+1. Create a project and version that maps unambiguously to the application build or release.
+2. Generate an SBOM from that exact artifact and upload it using a project-scoped API key.
+3. Confirm component matching, policy evaluation, and analysis completion before interpreting counts.
+4. Reconcile stale project versions and compare later SBOMs for component changes; restrict access because inventories disclose product composition.
 
 ## Requirements and dependencies
 

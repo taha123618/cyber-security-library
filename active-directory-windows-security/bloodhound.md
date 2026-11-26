@@ -45,10 +45,10 @@ Import a sample or approved lab dataset and inspect one documented relationship.
 
 ## Recommended workflow
 
-1. Obtain directory-owner approval and define the exact collection scope.
-2. Use approved test identities and a compatible tool version.
-3. Store collected graphs and endpoint output in access-controlled case storage.
-4. Validate findings with identity owners and track least-privilege remediation.
+1. Import an approved, time-bounded directory collection and confirm its timestamp and domain metadata.
+2. Review high-impact relationships and attack-path assumptions with identity owners; treat graph paths as hypotheses, not proof of compromise.
+3. Map each validated path to its underlying group, ACL, or delegated permission.
+4. Track least-privilege changes and compare a later collection to confirm the path was removed.
 
 ## Requirements and dependencies
 

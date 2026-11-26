@@ -59,10 +59,10 @@ conditions in advance. This guide intentionally omits cracking command lines.
 
 ## Recommended workflow
 
-1. Confirm written authorization and use approved offline test material.
-2. Set the permitted scope and protect hash inputs and recovered results.
-3. Measure results against the agreed password policy, not individual users.
-4. Report aggregate findings and follow the credential-handling procedure.
+1. Confirm written authorization and verify that the supplied hashes are approved offline test material.
+2. Identify the hash format and use a small, documented test set on an isolated workstation.
+3. Compare aggregate results against policy goals; do not publish recovered values or associate them with real users.
+4. Securely dispose of test inputs and outputs, and record hardware, version, and method so results can be reproduced.
 
 ## Requirements and dependencies
 

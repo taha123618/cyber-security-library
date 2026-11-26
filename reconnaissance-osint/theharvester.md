@@ -67,10 +67,10 @@ discovered names and contact information as sensitive and verify provenance.
 
 ## Recommended workflow
 
-1. Confirm written scope and approved organization identifiers.
-2. Review sources, API terms, and collection mode before execution.
-3. Record time, version, source provenance, and limitations.
-4. Validate results with asset owners before any follow-on testing.
+1. Choose a company or domain identifier in scope and select sources whose terms permit the intended collection.
+2. Configure provider keys in the supported settings file and protect them from source control.
+3. Review each result's source, age, and confidence; remove personal data that is not necessary to the assessment.
+4. Validate relevant assets with owners and document that external providers may receive the search terms.
 
 ## Requirements and dependencies
 

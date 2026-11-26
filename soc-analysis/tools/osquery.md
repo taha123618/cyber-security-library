@@ -10,7 +10,7 @@ used locally or through a centralized endpoint fleet manager.
 The agent represents host state as virtual tables, allowing read-only queries
 for process, user, package, network, and configuration data.
 
-## Common SOC uses
+## Use cases
 
 - Query processes, users, services, startup items, and open sockets.
 - Inspect package and software inventory.
@@ -29,7 +29,7 @@ FROM processes;
 The exact available tables and fields depend on operating system and osquery
 version.
 
-## Investigation workflow
+## Recommended workflow
 
 1. Validate the endpoint identity and osquery status.
 2. Search process, user, network, file, and startup tables.
@@ -45,7 +45,7 @@ version.
 - Protect query results because they may contain sensitive system data.
 - Centralize logs with access controls and retention rules.
 
-## Installation and setup
+## Installation
 
 Install the supported osquery package for the endpoint operating system, or
 deploy it through an approved fleet manager. Validate the package source,
@@ -78,12 +78,19 @@ The query returns up to ten process names, paths, PIDs, and UIDs on the local
 endpoint. Table schemas and columns vary by OS and release; validate a query
 on a test host before scheduling it fleet-wide.
 
-## Requirements and limitations
+## Requirements and dependencies
 
-Some tables require elevated privileges, and expensive queries can increase
-endpoint load. Results reflect collection time and may be incomplete if the
-agent is offline or the table is unsupported. Apply query access controls,
-retention, and privacy review to centralized results.
+Table availability depends on the endpoint OS, osquery version, and
+permissions. Some tables require elevated privileges. A fleet deployment
+also needs a managed configuration, secure result transport, and an approved
+query schedule.
+
+## Limitations and troubleshooting
+
+Results reflect collection time and may be incomplete if the agent is
+offline or a table is unsupported. Expensive queries can increase endpoint
+load. Check the installed table schema and agent status, and apply query
+access controls, retention, and privacy review to centralized results.
 
 ## Additional resources
 

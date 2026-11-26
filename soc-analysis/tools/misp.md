@@ -10,7 +10,7 @@ sharing structured threat intelligence.
 Its event, attribute, object, sighting, and sharing models help teams preserve
 indicator context and control distribution between organizations.
 
-## Common SOC uses
+## Use cases
 
 - Store indicators, incidents, malware samples, and relationships.
 - Share threat intelligence with trusted partners.
@@ -32,7 +32,7 @@ Typical elements include:
 - sightings;
 - relationships.
 
-## Investigation workflow
+## Recommended workflow
 
 1. Submit a known indicator or alert context.
 2. Search for matching events and attributes.
@@ -49,7 +49,7 @@ Typical elements include:
 - Set expiration and review dates.
 - Validate feeds before automatic ingestion or blocking.
 
-## Installation and setup
+## Installation
 
 Use the official MISP deployment documentation for a supported installation
 or hosted instance. Configure authentication, organizations, sharing groups,
@@ -82,12 +82,18 @@ source and confidence metadata, and set distribution to the local organization.
 Verify that the event is not shared externally unless the sharing policy
 explicitly permits it.
 
-## Requirements and limitations
+## Requirements and dependencies
 
-MISP requires compatible server dependencies, storage, scheduled maintenance,
-and controlled access. Indicator quality varies by source and age; an
-indicator match alone is not sufficient to block traffic. Sharing settings,
-feed licensing, and API permissions can affect what users see.
+MISP requires compatible server dependencies, sufficient storage, scheduled
+maintenance, and role-based access controls. Integrations and feeds may need
+API keys, network access, and their own licensing approval.
+
+## Limitations and troubleshooting
+
+Indicator quality varies by source and age; a match alone is not sufficient
+to block traffic. Sharing settings, feed licensing, and API permissions can
+affect what users see. Review provenance and distribution when an expected
+event or attribute is missing.
 
 ## Additional resources
 

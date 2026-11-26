@@ -19,18 +19,36 @@ artifact source, parameters, and resource limits before deployment.
 
 ## Installation
 
-Follow the official deployment guide. Secure server/client communications,
-restrict administrative access, define collection permissions, and test
-artifacts against representative systems.
+Velociraptor is distributed as a binary for supported operating systems. The
+official deployment guide recommends Linux for production servers; Windows,
+macOS, and Linux binaries are available for supported endpoints. Download the
+release matching the operating system and CPU architecture from the official
+site, verify its published checksum or signature, and pin the version used by
+the server and clients.
+
+For an evaluation, prepare a dedicated Linux host and use the official
+quickstart to generate a test configuration. The interactive configuration
+wizard creates deployment-specific keys and settings; protect the generated
+files as secrets. Do not expose a test server using basic authentication to
+the public internet. Production deployments should follow the current
+authentication, TLS, firewall, and client-packaging guidance in the official
+deployment documentation.
 
 
 
 ## Usage
 
-Check the installed version before using it with case data:
+The same binary can perform server, client, and administrative tasks. Start
+by checking its version and command help. For a test deployment, generate a
+configuration interactively, then follow the official guide to install the
+server, create a client package, and connect only designated lab endpoints.
+In the administrative interface, select a reviewed artifact, scope it to
+approved clients, set collection parameters and limits, and inspect results
+before exporting them.
 
 ```bash
 velociraptor version
+velociraptor --help
 ```
 
 ## Command reference
@@ -38,14 +56,22 @@ velociraptor version
 | Command | Purpose |
 |---|---|
 | `velociraptor version` | Print the installed version. |
+| `velociraptor --help` | List available top-level commands and options. |
+| `velociraptor config generate -i` | Open the interactive configuration wizard for a new deployment. |
 
 ## Examples
 
 ```bash
 velociraptor version
+velociraptor config generate -i
 ```
 
-Print the installed Velociraptor version and exit.
+The first command prints the version and exits. The second starts an
+interactive setup wizard; it does not collect endpoint data by itself. Use
+it only in a dedicated test environment, store the generated configuration
+securely, and complete server/client installation by following the
+release-matched quickstart. Do not reuse example configurations or keys
+across deployments.
 
 ## Recommended workflow
 

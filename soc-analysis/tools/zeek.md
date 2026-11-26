@@ -22,7 +22,7 @@ records that can be correlated with other security telemetry.
 | `files.log` | Observed files and hash information |
 | `notice.log` | Zeek-detected notable activity |
 
-## Common SOC uses
+## Use cases
 
 - Identify unusual outbound connections.
 - Build domain and host history.
@@ -30,7 +30,7 @@ records that can be correlated with other security telemetry.
 - Correlate network flows with endpoint process activity.
 - Generate behavioral detections from structured data.
 
-## Investigation workflow
+## Recommended workflow
 
 1. Define the time range and known source or destination.
 2. Start with connection and protocol logs.
@@ -43,7 +43,7 @@ records that can be correlated with other security telemetry.
 > Deploy Zeek only on authorized capture points and protect generated logs as
 > potentially sensitive network evidence.
 
-## Installation and setup
+## Installation
 
 Install a supported Zeek release using the official platform instructions.
 Validate the build, scripts, capture interface, and log destination before
@@ -75,12 +75,18 @@ Running `zeek -r sample.pcap` processes the local capture and writes structured
 logs to the working directory. Check the log timestamps, packet coverage, and
 capture provenance before drawing conclusions.
 
-## Requirements and limitations
+## Requirements and dependencies
 
 Live monitoring requires an approved capture interface and sufficient
-permissions; performance and packet loss depend on sensor capacity. Encrypted
-payloads, capture gaps, unsupported protocols, and script configuration limit
-visibility. Zeek logs are evidence, not proof of malicious intent.
+permissions. Plan CPU, memory, disk, and log-forwarding capacity for expected
+traffic volume; PCAP analysis needs read access to a verified capture copy.
+
+## Limitations and troubleshooting
+
+Performance and packet loss depend on sensor capacity. Encrypted payloads,
+capture gaps, unsupported protocols, and script configuration limit
+visibility. Check capture-loss indicators and script errors; Zeek logs are
+evidence, not proof of malicious intent.
 
 ## Additional resources
 

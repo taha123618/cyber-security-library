@@ -37,6 +37,13 @@ before deploying or changing a sensor:
 falco --help
 ```
 
+For a host-based test, use the package's reviewed configuration and run the
+sensor only on a disposable Linux host or approved test node. Confirm that
+the selected driver can observe events, then inspect the configured output
+destination for alerts. In Kubernetes, follow the official Helm deployment
+guide and review the chart's permissions rather than mounting a privileged
+sensor by default.
+
 ## Command reference
 
 | Command or setting | Purpose |
@@ -45,6 +52,7 @@ falco --help
 | `-c <file>` | Select the Falco configuration file. |
 | `rules_files` | Configure rule files loaded by the sensor. |
 | `json_output` | Enable structured JSON output where supported. |
+| `stdout_output.enabled` | Configure standard-output alert delivery in supported configurations. |
 
 ## Examples
 
@@ -52,10 +60,11 @@ falco --help
 falco --help
 ```
 
-Review the available CLI options for the installed build before starting a
-sensor. In a lab, load a reviewed rule set and generate a benign test event
-using Falco's documented test procedure; confirm the alert arrives at the
-intended output without enabling unreviewed rules.
+The help command does not start a sensor. In a lab deployment, start Falco
+with the reviewed configuration using the platform's documented service
+procedure, then create a benign test event from Falco's official test guide.
+Confirm the alert includes the expected rule and host metadata, and check
+sensor logs for driver errors or dropped events.
 
 ## Recommended workflow
 

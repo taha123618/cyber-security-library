@@ -42,6 +42,12 @@ approved account. Do not pass credentials directly as command-line values:
 scout --help
 ```
 
+Use a named cloud CLI profile or the provider's approved federated
+authentication flow. Confirm the selected account or tenant before invoking
+the provider subcommand. ScoutSuite collects configuration for offline
+review; the generated report is sensitive and should be opened from a
+restricted local directory, not published as a public web site.
+
 ## Command reference
 
 | Command or option | Purpose |
@@ -49,19 +55,20 @@ scout --help
 | `scout aws --help` | Show AWS provider options without querying the account. |
 | `scout azure --help` | Show Azure provider options without querying the tenant. |
 | `--profile <name>` | Select a configured local provider profile where supported. |
-| `--report-dir <path>` | Select local report output location where supported. |
+| `--report-dir <path>` | Select local report output location if supported by the installed version. |
 | `--help` | Display installed CLI options. |
 
 ## Examples
 
 ```bash
-scout aws --help
+scout aws --profile security-readonly
 ```
 
-Displays AWS-specific options without making cloud API calls. For an
-authorized assessment, use a dedicated read-only profile and confirm the
-account ID and region from the organization's inventory before running the
-documented provider command.
+Runs the AWS provider workflow using the locally configured profile. Confirm
+that the profile resolves to the intended account before execution, and
+check the installed version's help for provider-specific region and output
+options. ScoutSuite creates a point-in-time HTML report; review its
+permissions and resource identifiers before sharing it with service owners.
 
 ## Recommended workflow
 

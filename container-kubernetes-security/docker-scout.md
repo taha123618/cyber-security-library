@@ -33,13 +33,18 @@ for deployment.
 
 ## Usage
 
-Scout analyzes image components and vulnerability information. Start with
-the help output and use an image built for a local lab or explicitly approved
-registry:
+Scout analyzes image components and vulnerability information. Use an
+immutable local image or an explicitly approved registry reference. Begin
+with a summary, then inspect vulnerability matches and recommendations:
 
 ```bash
-docker scout --help
+docker scout quickview my-app:dev
+docker scout cves my-app:dev
 ```
+
+Replace `my-app:dev` with a local test image or approved image reference. A
+tag can move over time, so record the image digest shown by Docker and use
+that digest when comparing builds or tracking remediation.
 
 ## Command reference
 
@@ -54,13 +59,16 @@ docker scout --help
 ## Examples
 
 ```bash
-docker scout cves <approved-image-reference>
+docker scout quickview my-app:dev
+docker scout cves my-app:dev
+docker scout recommendations my-app:dev
 ```
 
-Replace the placeholder with a local image or an approved registry reference.
-The report lists packages matched to vulnerability data; it does not prove
-that a vulnerable component is reachable at runtime. Review digest, base
-image, and database freshness with the build owner.
+The first command summarizes the image inventory and notable findings; the
+second lists vulnerability matches; the third suggests upgrade paths when
+available. These results describe image contents, not runtime reachability
+or exploitability. Record the image digest and review package and database
+details with the build owner before prioritizing updates.
 
 ## Recommended workflow
 

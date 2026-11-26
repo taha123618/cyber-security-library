@@ -32,18 +32,24 @@ mounts required by the target platform.
 ## Usage
 
 Kube-bench evaluates configuration against a selected CIS Kubernetes
-Benchmark. Check the installed version and supported targets before choosing
-the control set:
+Benchmark. On a test node, first check supported targets, then run only the
+target profile that matches the node role and benchmark version:
 
 ```bash
 kube-bench --help
+kube-bench
 ```
+
+When run on a supported node, kube-bench attempts to detect the Kubernetes
+version and node role and selects applicable checks. Managed Kubernetes
+services may need a provider-specific job or profile because control-plane
+files are not accessible to customers.
 
 ## Command reference
 
 | Command or option | Purpose |
 |---|---|
-| `kube-bench run` | Run applicable benchmark checks on the host or cluster. |
+| `kube-bench` | Run checks for the detected Kubernetes version and node role. |
 | `--targets <list>` | Select supported component targets, such as node or control plane. |
 | `--benchmark <name>` | Select a supported benchmark profile. |
 | `--version` | Print tool version. |
@@ -52,13 +58,15 @@ kube-bench --help
 ## Examples
 
 ```bash
-kube-bench --help
+kube-bench
 ```
 
-Review the supported targets and required permissions first. Then run only
-the provider- and version-appropriate checks approved for the test cluster;
-the tool is a configuration assessment, not an exploitation test. Review
-each reported control with the cluster owner before remediation.
+This runs the applicable checks for the node where kube-bench executes. Use
+it only on an approved test node after matching the benchmark profile to the
+Kubernetes distribution and version; the tool may require root-level access
+to read host configuration. The report separates passing, failing, and
+skipped controls; a skipped control is not evidence that the control is met.
+Review each result with the cluster owner before remediation.
 
 ## Recommended workflow
 

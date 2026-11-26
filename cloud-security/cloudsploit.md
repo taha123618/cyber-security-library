@@ -18,17 +18,37 @@ and provider support before building new workflows around it.
 
 ## Installation
 
-Follow the official repository instructions and review current releases,
-supported providers, required permissions, and configuration before adoption.
+CloudSploit is a Node.js application. On an analyst workstation, install a
+Node.js release supported by the checked-out project, obtain the source from
+the official repository, and install the project's dependencies from the
+repository directory:
+
+```bash
+git clone https://github.com/aquasecurity/cloudsploit.git
+cd cloudsploit
+npm install
+```
+
+`npm install` installs dependencies without starting a cloud scan. On
+Windows, use a supported Node.js installation and run the same npm command
+in PowerShell from the project directory. Verify current release activity,
+provider support, and installation instructions before adopting the scanner;
+do not install it on a production workload.
 
 
 
 ## Usage
 
-CloudSploit is a Node.js command-line scanner. Follow the current repository
-instructions to install dependencies and configure a read-only cloud identity.
-Review the requested permissions and provider-specific setup before running a
-scan; do not place credentials in shell history or source control.
+CloudSploit is a Node.js command-line scanner. First inspect scripts exposed
+by the checked-out version, then use its provider-specific instructions to
+configure a read-only cloud identity. A scan queries provider APIs and may
+collect resource metadata, so verify account identity and scope before
+running it. Keep credentials in the provider's supported credential store,
+not in shell history or source control.
+
+The upstream quick start uses `./index.js -h` to display CLI options after
+installing dependencies. Review options for the exact checked-out release
+before selecting a provider, compliance pack, or output format.
 
 ## Command reference
 
@@ -36,16 +56,19 @@ scan; do not place credentials in shell history or source control.
 |---|---|
 | `npm run` | List scripts declared by the checked-out repository without starting a cloud scan. |
 | Repository CLI options | Use the scan command and flags documented for the checked-out release; options can change between versions. |
+| `npm install` | Install dependencies from the checked-out project without launching the scanner. |
+| `./index.js -h` | Display CLI options without starting a cloud scan. |
 
 ## Examples
 
 ```bash
-npm run
+./index.js -h
 ```
 
-Run this from the repository directory to list available package scripts. It
-does not query a cloud account. Use the repository documentation to select a
-scan command only after verifying the account, permissions, and scope.
+Run this from the repository directory to display the checked-out release's
+options. It does not query a cloud account. Use the repository documentation
+to select a scan command only after verifying the account, permissions, and
+scope.
 
 ## Recommended workflow
 

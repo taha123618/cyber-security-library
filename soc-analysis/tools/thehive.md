@@ -10,7 +10,7 @@ cases, tasks, evidence, observables, and analyst collaboration.
 It organizes investigations into case records and connects analyst work with
 alerts, enrichment services, and response integrations.
 
-## Common SOC uses
+## Use cases
 
 - Create and assign incidents or investigation cases.
 - Record tasks and response timelines.
@@ -30,7 +30,7 @@ alerts, enrichment services, and response integrations.
 | Note | Analyst evidence and interpretation |
 | Procedure | Repeatable response action |
 
-## Case workflow
+## Recommended workflow
 
 1. Create the case from a confirmed or review-worthy alert.
 2. Preserve source alert identifiers and timestamps.
@@ -47,7 +47,7 @@ alerts, enrichment services, and response integrations.
 - Require consistent severity, status, and closure definitions.
 - Back up cases and define retention and deletion procedures.
 
-## Installation and setup
+## Installation
 
 Use the current StrangeBee deployment documentation for supported
 self-managed or hosted editions. Confirm required database, storage,
@@ -81,12 +81,18 @@ add a synthetic host observable, assign a review task, and close the case with
 a documented disposition. Do not attach real credentials or unrelated
 personal data.
 
-## Requirements and limitations
+## Requirements and dependencies
 
 The selected edition may require a database, object storage, mail delivery,
-TLS, and compatible integrations. API compatibility and feature availability
-vary by release. Case data can contain sensitive indicators and personal
-information; backup, access, export, and deletion controls are essential.
+TLS, and compatible integrations. Confirm API compatibility and supported
+versions before connecting alert sources or automation.
+
+## Limitations and troubleshooting
+
+Feature availability varies by release. Case data can contain sensitive
+indicators and personal information; backup, access, export, and deletion
+controls are essential. Check integration health and API version when alerts
+or observables fail to arrive.
 
 ## Additional resources
 

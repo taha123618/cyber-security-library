@@ -10,7 +10,7 @@ and investigation features built around the Elasticsearch ecosystem.
 It brings event search, alert triage, timelines, cases, and endpoint response
 into a shared Elastic deployment.
 
-## Common SOC uses
+## Use cases
 
 - Search logs with KQL or Elasticsearch Query DSL.
 - Build or import detection rules.
@@ -19,7 +19,7 @@ into a shared Elastic deployment.
 - Use timelines for evidence and event sequencing.
 - Hunt across historical security data.
 
-## Investigation workflow
+## Recommended workflow
 
 1. Identify the alert rule, severity, entities, and time range.
 2. Open the event or timeline and verify source fields.
@@ -40,7 +40,7 @@ Before enabling or tuning a rule, document:
 - tests or sample events;
 - owner and review schedule.
 
-## Installation and setup
+## Installation
 
 Elastic Security is enabled within a supported Elastic Stack or Elastic Cloud
 deployment; it is not installed as a separate analyst CLI. Confirm compatible
@@ -73,12 +73,17 @@ This filters events mapped to ECS authentication failures. Results depend on
 the data view, field mappings, and time picker; an empty set is not proof that
 the activity did not occur.
 
-## Requirements and limitations
+## Requirements and dependencies
 
-Reliable detections require consistent ECS mapping, synchronized timestamps,
-complete data sources, and appropriate retention. KQL is a filter language,
-not full Elasticsearch Query DSL. Rule behavior can vary with licensing and
-version; test rule changes and verify alert grouping before enabling them.
+Reliable detections require consistent ECS field mapping, synchronized
+timestamps, complete data sources, and sufficient retention. Required
+features and integrations can vary by Elastic subscription and deployment.
+
+## Limitations and troubleshooting
+
+KQL is a filter language, not the full Elasticsearch Query DSL. Rule behavior
+can vary by version and licensing. Test rule changes against representative
+data and verify alert grouping before enabling them.
 
 ## Additional resources
 

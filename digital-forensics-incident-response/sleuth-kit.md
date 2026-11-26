@@ -20,33 +20,67 @@ need integrity controls.
 
 ## Installation
 
-Install from the official project or a trusted distribution repository on an
-analyst workstation. Confirm supported file systems and analyze verified
-copies of evidence.
+Install The Sleuth Kit on an analyst workstation, not on the original
+evidence system. On Debian or Ubuntu, use the distribution package:
+
+```bash
+sudo apt update
+sudo apt install sleuthkit
+```
+
+On macOS, install the Homebrew formula with `brew install sleuthkit`. On
+Windows, use a release or package linked by the official project; confirm
+that the package matches the workstation architecture. Verify installation
+with `mmls -V` and record the package version in the case notes. Package
+availability and versions vary by distribution, so consult the project
+documentation before using an older repository build.
 
 
 
 ## Usage
 
-Check the installed Sleuth Kit utility version before analyzing evidence:
+The Sleuth Kit is a collection of separate utilities. A common image-analysis
+sequence is to inspect the partition table, identify the file-system offset,
+then list metadata or inspect files from a verified image. Offsets reported
+by `mmls` are sector offsets; use the value for the relevant partition and
+do not assume that every image starts at sector zero.
 
 ```bash
-mmls -V
+mmls evidence.dd
+fsstat -o 2048 evidence.dd
+fls -r -o 2048 evidence.dd
 ```
+
+In this example, `2048` is illustrative: replace it with the partition's
+actual start sector from `mmls`. Keep the source image read-only and direct
+any extracted output to a separate, access-controlled case directory.
 
 ## Command reference
 
 | Command | Purpose |
 |---|---|
-| `mmls -V` | Print the installed mmls version. |
+| `mmls <image>` | Display the partition layout and start sectors found in an image. |
+| `fsstat -o <sector> <image>` | Report file-system details at the selected partition offset. |
+| `fls -r -o <sector> <image>` | Recursively list file names and metadata addresses. |
+| `istat -o <sector> <image> <inode>` | Show metadata for a file-system inode. |
+| `icat -o <sector> <image> <inode>` | Write the content associated with an inode to standard output. |
+| `mmls -V` | Print the installed utility version. |
 
 ## Examples
 
 ```bash
-mmls -V
+mmls evidence.dd
+fls -r -o 2048 evidence.dd
+istat -o 2048 evidence.dd 12345
+icat -o 2048 evidence.dd 12345 > case-output/recovered-item.bin
 ```
 
-Print the installed mmls version and exit.
+First inspect the partition table and substitute the actual start sector in
+later commands. `fls` lists entries, `istat` reports metadata for the chosen
+inode, and `icat` writes that inode's content into a new file. The example
+uses illustrative values; confirm the inode and offset in the case image
+before using them. Hash and label extracted output, preserve the original
+image, and document the exact command and tool version.
 
 ## Recommended workflow
 

@@ -11,7 +11,7 @@ generate network security events.
 It can operate as a network sensor or analyze stored traffic, producing alerts
 and structured event logs for investigation.
 
-## Common SOC uses
+## Use cases
 
 - Detect malicious traffic patterns and known protocol abuse.
 - Inspect application-layer protocol metadata.
@@ -19,7 +19,7 @@ and structured event logs for investigation.
 - Capture packet evidence in approved environments.
 - Correlate network detections with endpoint and identity telemetry.
 
-## Investigation workflow
+## Recommended workflow
 
 1. Review the signature ID, severity, timestamp, source, and destination.
 2. Identify the asset role and address ownership.
@@ -36,7 +36,7 @@ and structured event logs for investigation.
 - Separate IDS alerting from blocking until behavior is validated.
 - Protect packet captures because they can contain sensitive data.
 
-## Installation and setup
+## Installation
 
 Install packages or build instructions from the official Suricata documentation
 for the supported Linux or BSD platform. Confirm the capture backend, network
@@ -70,12 +70,19 @@ rules can be loaded. A successful test does not confirm that the sensor sees
 the intended traffic; check interface selection, packet counters, and event
 logs separately.
 
-## Requirements and limitations
+## Requirements and dependencies
 
-Live capture usually needs elevated access or the required packet-capture
-capabilities. Rule coverage, feed freshness, traffic visibility, and packet
-loss affect results. IDS alerts can be false positives; enabling inline
-blocking requires a separate change review and rollback plan.
+Live capture usually needs elevated access or packet-capture capabilities.
+The sensor also needs a supported interface, suitable throughput and
+storage, and current rules. Validate configuration and rule sources before
+deploying updates.
+
+## Limitations and troubleshooting
+
+Rule coverage, feed freshness, traffic visibility, and packet loss affect
+results. IDS alerts can be false positives; enabling inline blocking requires
+a separate change review and rollback plan. Check capture statistics and
+rule-load errors before concluding that no alerts means no activity.
 
 ## Additional resources
 

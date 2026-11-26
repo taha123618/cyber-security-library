@@ -18,7 +18,7 @@ inventory, compliance checks, and dashboard investigation.
 - **Indexing and search:** stores alerts and supports investigation.
 - **Wazuh dashboard:** provides alerts, agents, inventory, and compliance views.
 
-## Common SOC uses
+## Use cases
 
 - Centralize Windows, Linux, macOS, and cloud logs.
 - Detect suspicious authentication and process activity.
@@ -27,7 +27,7 @@ inventory, compliance checks, and dashboard investigation.
 - Query endpoint inventory and alert history.
 - Integrate findings with broader SIEM or case-management workflows.
 
-## Investigation workflow
+## Recommended workflow
 
 1. Confirm the alert rule ID, agent, timestamp, and event details.
 2. Identify the affected host and asset owner.
@@ -59,7 +59,7 @@ inventory, compliance checks, and dashboard investigation.
 > Monitor only authorized endpoints and follow organizational privacy and
 > retention requirements.
 
-## Installation and setup
+## Installation
 
 Follow the official installation guide for a supported all-in-one or
 distributed deployment. Confirm compatible manager, indexer, dashboard, and
@@ -92,12 +92,18 @@ Filter the dashboard for an agent and a bounded time interval, open one alert,
 and compare its rule ID and raw event with the host's approved change history.
 Record the agent version and last check-in when data is missing.
 
-## Requirements and limitations
+## Requirements and dependencies
 
-The platform needs resources for event indexing and storage; sizing depends on
-endpoint count and enabled modules. Incomplete enrollment, clock drift,
-unsupported agents, queue pressure, and noisy rules can affect coverage.
-Restrict dashboard/API access and protect agent keys and event data.
+The platform needs compatible manager, indexer, dashboard, and agent
+versions, plus resources for event indexing and storage. Size the deployment
+for endpoint count, retention, and enabled modules.
+
+## Limitations and troubleshooting
+
+Incomplete enrollment, clock drift, unsupported agents, queue pressure, and
+noisy rules can affect coverage. Check agent check-in time, manager health,
+and indexing status before interpreting gaps. Restrict dashboard/API access
+and protect agent keys and event data.
 
 ## Additional resources
 

@@ -42,6 +42,12 @@ prowler --help
 prowler aws --help
 ```
 
+For a scoped AWS assessment, configure a named profile with the organization's
+approved read-only role, confirm the active account with the cloud CLI, then
+run the provider command with that profile. Avoid passing access keys as
+arguments or environment values in shared terminals. Prowler collects cloud
+configuration through provider APIs; it is not a local-file-only scan.
+
 ## Command reference
 
 | Command or option | Purpose |
@@ -50,17 +56,21 @@ prowler aws --help
 | `--profile <name>` | Select a configured local cloud CLI profile where supported. |
 | `--region <region>` | Limit checks to an approved provider region where supported. |
 | `--output-formats <formats>` | Select supported report formats; verify syntax against the installed version. |
+| `--checks <check-id>` | Restrict checks to specified supported check IDs; confirm provider/version syntax first. |
 | `--help` | Display available commands and options. |
 
 ## Examples
 
 ```bash
-prowler aws --help
+prowler aws --profile security-readonly --region us-east-1
 ```
 
-Shows AWS-specific options without making cloud API calls. For an actual
-assessment, use a dedicated read-only role, explicitly approved account and
-region, and the exact syntax documented by the installed release.
+Runs the AWS checks available to the configured `security-readonly` profile
+in the named region. Replace both values with approved scope from the asset
+inventory; verify the profile's account identity before running. The output
+is a point-in-time configuration assessment, so validate findings with
+service owners and retain the generated report securely. Use
+`prowler aws --help` to verify options supported by the installed release.
 
 ## Recommended workflow
 

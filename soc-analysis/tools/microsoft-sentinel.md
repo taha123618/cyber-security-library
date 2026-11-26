@@ -10,7 +10,7 @@ platform for collecting, correlating, investigating, and responding to events.
 It integrates cloud and third-party telemetry with analytics rules, incident
 investigation, hunting, workbooks, and approved automation.
 
-## Common SOC uses
+## Use cases
 
 - Ingest Microsoft 365, Azure, endpoint, network, and third-party logs.
 - Run analytics rules and scheduled correlation queries.
@@ -19,7 +19,7 @@ investigation, hunting, workbooks, and approved automation.
 - Hunt with saved and custom Kusto Query Language searches.
 - Measure incidents and analyst activity with workbooks.
 
-## Investigation workflow
+## Recommended workflow
 
 1. Review the incident, severity, entities, and alert provenance.
 2. Open mapped entities and related events.
@@ -36,7 +36,7 @@ investigation, hunting, workbooks, and approved automation.
 - Log every automated decision and action.
 - Test playbooks against non-production resources.
 
-## Installation and setup
+## Installation
 
 Microsoft Sentinel is deployed in an Azure Log Analytics workspace; there is
 no local package installation for analysts. Confirm the workspace, data
@@ -73,6 +73,13 @@ SecurityEvent
 This returns event counts by computer for the last hour. It requires the
 `SecurityEvent` table and corresponding permissions; an empty result may mean
 the connector is not configured rather than that no activity occurred.
+
+## Requirements and dependencies
+
+Sentinel requires an Azure Log Analytics workspace, enabled data connectors,
+appropriate Azure RBAC permissions, and retention settings. Query results
+depend on the tables and schema populated by those connectors. Playbooks also
+require approved automation identities and connector permissions.
 
 ## Limitations and troubleshooting
 

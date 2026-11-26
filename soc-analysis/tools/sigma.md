@@ -23,7 +23,7 @@ A Sigma rule usually contains:
 - severity and tags;
 - references.
 
-## Common SOC uses
+## Use cases
 
 - Create portable detection definitions.
 - Compare detections across data sources and SIEM platforms.
@@ -31,7 +31,7 @@ A Sigma rule usually contains:
 - Standardize rule metadata and testing.
 - Convert rules into supported SIEM queries.
 
-## Rule development workflow
+## Recommended workflow
 
 1. Choose a behavior and threat hypothesis.
 2. Verify the actual field names and log source.
@@ -44,7 +44,7 @@ A Sigma rule usually contains:
 Do not deploy converted rules without testing field mappings, timing,
 case sensitivity, and expected output in the target platform.
 
-## Installation and setup
+## Installation
 
 Sigma rules are plain-text YAML. For CLI validation and conversion, install
 the official Sigma CLI and the backend/plugin required by the target SIEM.
@@ -76,12 +76,18 @@ The `sigma check` example validates local rule syntax and metadata. It does not
 confirm that the target SIEM has matching fields or that the rule detects the
 intended behavior; test converted output with approved sample events.
 
-## Requirements and limitations
+## Requirements and dependencies
 
-Conversion depends on installed backends, pipelines, and field mappings.
-Unsupported Sigma features may be omitted or translated differently. Rules
-need representative benign and test events, documented false positives, and
-review before production deployment.
+Conversion requires a compatible Sigma CLI, the target backend, and
+pipelines or field mappings for the SIEM's event schema. Rule validation and
+conversion should use versions pinned by the detection repository.
+
+## Limitations and troubleshooting
+
+Unsupported Sigma features may be omitted or translated differently.
+Converted rules need representative benign and test events, documented
+false positives, and review before production deployment. Compare the
+generated query with the target SIEM's actual field names when results differ.
 
 ## Additional resources
 

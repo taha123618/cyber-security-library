@@ -21,15 +21,30 @@ the dataset imported into the deployment.
 
 ## Installation
 
-Follow the official deployment guide. Use a dedicated test or approved
-environment, restrict access to the application, and protect imported
-directory data.
+BloodHound Community Edition is a server application rather than a standalone
+analyst CLI. Use the official deployment guide for its supported Docker
+Compose or hosted deployment path. For a self-managed evaluation, install
+Docker Engine and the Compose plugin on a dedicated Linux host, retrieve the
+release-matched deployment files from the official source, and follow the
+maintainer's setup steps. Do not copy deployment manifests from an
+unverified source.
+
+Before importing real directory data, configure TLS or a private access
+boundary, unique administrator credentials, backups, and access controls.
+Match the BloodHound server release with the compatible SharpHound collector
+and review release notes before upgrading either component.
 
 
 
 ## Usage
 
-Use the BloodHound interface to import an authorized collector dataset, confirm its collection time and source, then review identity and permission relationships. Treat graph data as sensitive.
+Use the web interface to import an authorized collector dataset and confirm
+its collection time, source domain, and collector version. Start with a
+specific defensive question (for example, whether a privileged group has
+unexpected membership), inspect the graph evidence behind any suggested
+relationship, and verify it against current directory records. Treat graph
+paths as hypotheses: the graph does not prove that a path is exploitable or
+that a user actually exercised it.
 
 ## Command reference
 
@@ -41,7 +56,11 @@ Use the BloodHound interface to import an authorized collector dataset, confirm 
 
 ## Examples
 
-Import a sample or approved lab dataset and inspect one documented relationship. Record its timestamp and validate the observation with the identity owner; this does not collect new directory data.
+In an isolated lab, import a sample dataset and select a known test account.
+Inspect one documented membership relationship, open its underlying edge
+details, and compare the result with the lab directory. Record the dataset
+timestamp and server/collector versions. This workflow analyzes imported data
+only; it does not collect new directory data or change the directory.
 
 ## Recommended workflow
 

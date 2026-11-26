@@ -10,7 +10,7 @@ machine data, including security and operational logs.
 Security teams use indexed events, SPL searches, scheduled detections, and
 dashboards to investigate activity and monitor operational coverage.
 
-## Common SOC uses
+## Use cases
 
 - Search and correlate events with the Search Processing Language.
 - Build correlation searches and scheduled detections.
@@ -18,7 +18,7 @@ dashboards to investigate activity and monitor operational coverage.
 - Normalize and enrich security events.
 - Automate response actions with approved SOAR workflows.
 
-## Investigation workflow
+## Recommended workflow
 
 1. Record the triggering search or event.
 2. Convert relevant entities into case fields.
@@ -35,7 +35,7 @@ dashboards to investigate activity and monitor operational coverage.
 - Preserve the exact query and result context.
 - Test searches in a controlled environment before scheduling them.
 
-## Installation and setup
+## Installation
 
 Use the supported Splunk Enterprise or Splunk Cloud deployment and the
 official administrator documentation for installation and data onboarding.
@@ -71,12 +71,18 @@ Replace `main` with an authorized index. The query summarizes event counts by
 source type over the last 24 hours; results depend on index access, timestamp
 parsing, and ingestion delay.
 
-## Requirements and limitations
+## Requirements and dependencies
 
 Search completeness depends on licensing, index permissions, event parsing,
-retention, and ingestion health. Broad searches can be expensive; use bounded
-time ranges and verified fields. Validate saved searches against sample data
-before enabling schedules or response actions.
+retention, and ingestion health. Analysts need access to the relevant indexes
+and data models; accelerated searches may require configured data models.
+
+## Limitations and troubleshooting
+
+Broad searches can be expensive; use bounded time ranges and verified fields.
+Validate saved searches against representative events before enabling
+schedules or response actions. If results are missing, check index access,
+time range, sourcetype, and parsing before widening the search.
 
 ## Additional resources
 

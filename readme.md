@@ -1,9 +1,10 @@
 # Cyber Security Library
 
 A community-friendly collection of practical notes and guides for cybersecurity
-professionals, students, and developers. The library covers networking,
-traffic analysis, service discovery, authentication testing, and web
-directory discovery.
+professionals, students, and developers. It covers reconnaissance and OSINT,
+web and network security, vulnerability assessment, identity, cloud and
+container security, digital forensics, threat intelligence, wireless and
+password auditing, DevSecOps, and SOC workflows.
 
 > [!IMPORTANT]
 > Use the information and tools in this repository only on systems you own or
@@ -12,16 +13,21 @@ directory discovery.
 
 ## Guides
 
+### Tool catalog
+
+- [Cybersecurity tools catalog](cybersecurity-tools.md) - Common professional
+  tools organized by workflow, with official setup and documentation links
+
 ### Networking and packet analysis
 
 - [Linux](Linux.md) - Linux commands for cybersecurity engineers
-- [Nmap](nmap.md) - Network discovery and security auditing
-- [Netcat](Netcat.md) - TCP/UDP connections, listeners, transfers, and debugging
-- [Wireshark](Wireshark.md) - Packet capture and protocol analysis
+- [Nmap](network-security-analysis/nmap.md) - Network discovery and security auditing
+- [Netcat](network-security-analysis/netcat.md) - TCP/UDP connections, listeners, transfers, and debugging
+- [Wireshark](network-security-analysis/wireshark.md) - Packet capture and protocol analysis
 
 ### Authentication and brute-force testing
 
-- [Hydra](hydra.md) - Controlled password auditing
+- [Hydra](password-security-auditing/hydra.md) - Controlled password auditing
 - [FFUF](brute-forcing/ffuf.md) - Web fuzzing and content discovery
 - [Gobuster](brute-forcing/gobuster.md) - Directory, DNS, and virtual-host discovery
 - [Feroxbuster](brute-forcing/feroxbuster.md) - Recursive content discovery

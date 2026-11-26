@@ -1,7 +1,14 @@
 # osquery
 
+## Purpose
+
 osquery exposes operating system data through SQL-style queries. It can be
 used locally or through a centralized endpoint fleet manager.
+
+## Overview
+
+The agent represents host state as virtual tables, allowing read-only queries
+for process, user, package, network, and configuration data.
 
 ## Common SOC uses
 
@@ -12,7 +19,7 @@ used locally or through a centralized endpoint fleet manager.
 - Build scheduled endpoint detections.
 - Confirm configuration and system changes.
 
-## Example concept
+## Query concept
 
 ```sql
 SELECT name, path, pid, uid
@@ -37,3 +44,48 @@ version.
 - Limit queries that create high disk or CPU load.
 - Protect query results because they may contain sensitive system data.
 - Centralize logs with access controls and retention rules.
+
+## Installation and setup
+
+Install the supported osquery package for the endpoint operating system, or
+deploy it through an approved fleet manager. Validate the package source,
+version, configuration signature, query schedule, and result destination.
+Central management features may require an additional product or service.
+
+## Usage
+
+The interactive shell can run read-only SQL queries against the local host:
+
+```bash
+osqueryi "SELECT name, path, pid, uid FROM processes LIMIT 10;"
+```
+
+| Element | Purpose |
+|---|---|
+| `osqueryi` | Start the interactive local shell or execute a query. |
+| `SELECT` | Choose columns from an osquery virtual table. |
+| `LIMIT` | Bound returned rows during investigation. |
+| `.schema <table>` | Inspect columns available in the installed version. |
+
+## Command reference
+
+The example uses a local interactive query. Check the installed table schema
+and required permissions before deploying a query to a managed fleet.
+
+## Examples
+
+The query returns up to ten process names, paths, PIDs, and UIDs on the local
+endpoint. Table schemas and columns vary by OS and release; validate a query
+on a test host before scheduling it fleet-wide.
+
+## Requirements and limitations
+
+Some tables require elevated privileges, and expensive queries can increase
+endpoint load. Results reflect collection time and may be incomplete if the
+agent is offline or the table is unsupported. Apply query access controls,
+retention, and privacy review to centralized results.
+
+## Additional resources
+
+- [osquery documentation](https://osquery.readthedocs.io/en/stable/)
+- [osquery source repository](https://github.com/osquery/osquery)

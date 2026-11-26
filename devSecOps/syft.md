@@ -1,0 +1,89 @@
+# Syft
+
+## Purpose
+
+Syft generates Software Bills of Materials (SBOMs) for container images and
+filesystems in supported formats.
+
+## Overview
+
+Syft catalogs packages and file metadata from a directory, archive, or image
+into an SBOM. Cataloger coverage depends on artifact layout and selected
+scope.
+
+## Use cases
+
+- Produce component inventories during build and release.
+- Supply SBOM input to vulnerability analysis and governance tools.
+- Record the components associated with a deployed artifact.
+
+## Installation
+
+On macOS or Linux with Homebrew:
+
+```bash
+brew install syft
+```
+
+Official release binaries and container images are available for other
+supported platforms. Pin the version and output format in build pipelines,
+and retain the SBOM with artifact provenance.
+
+## Usage
+
+Syft can catalog a local directory, archive, or container image. Use an
+approved local artifact and record its digest alongside the generated SBOM:
+
+```bash
+syft --help
+```
+
+## Command reference
+
+| Option | Purpose |
+|---|---|
+| `syft dir:<path>` | Catalog a local directory. |
+| `syft <image>` | Catalog a container image accessible to the configured backend. |
+| `-o <format>` | Select an SBOM format such as SPDX JSON or CycloneDX JSON. |
+| `--file <path>` | Write output to a file. |
+| `--scope <scope>` | Select package cataloging scope where supported. |
+
+## Examples
+
+```bash
+syft dir:.
+```
+
+Creates an SBOM from the current local directory and writes the default
+human-readable output to the terminal. For CI, select a machine-readable
+format and store the SBOM with the exact source revision or image digest.
+
+## Recommended workflow
+
+1. Pin tool, rules, and vulnerability database versions in CI.
+2. Run checks against the intended repository or build artifact.
+3. Triage findings with developers and track suppressions with rationale.
+4. Protect logs and verify the same commit/artifact through remediation.
+
+## Requirements and dependencies
+
+Requires a supported Syft binary or container runtime and read access to the
+local directory, archive, or image. Image sources may require registry
+credentials. Use read-only credentials and do not place secrets in the SBOM
+unless policy permits their collection.
+
+## Limitations and troubleshooting
+
+Package discovery depends on the artifact contents, language ecosystem, and
+cataloger coverage. An SBOM can omit dynamically downloaded or runtime-only
+components and does not prove the artifact is safe. Validate the output
+format and bind it to a digest to avoid mixing inventories across builds.
+
+## Additional resources
+
+- [Syft documentation and repository](https://github.com/anchore/syft)
+
+## Result handling
+
+Pair SBOMs with artifact digests and build metadata. An SBOM describes
+components; it does not by itself establish that an artifact is secure.

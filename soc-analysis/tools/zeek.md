@@ -1,7 +1,14 @@
 # Zeek
 
+## Purpose
+
 Zeek is a network analysis framework that turns observed traffic into structured
 protocol logs. It is useful for network visibility and retrospective analysis.
+
+## Overview
+
+Protocol analyzers and scripts transform packet observations into timestamped
+records that can be correlated with other security telemetry.
 
 ## Common outputs
 
@@ -35,3 +42,47 @@ protocol logs. It is useful for network visibility and retrospective analysis.
 > [!IMPORTANT]
 > Deploy Zeek only on authorized capture points and protect generated logs as
 > potentially sensitive network evidence.
+
+## Installation and setup
+
+Install a supported Zeek release using the official platform instructions.
+Validate the build, scripts, capture interface, and log destination before
+deployment. For PCAP analysis, work from a verified copy and use a separate
+case directory for generated logs.
+
+## Usage
+
+Analyze an approved local capture with:
+
+```bash
+zeek -r sample.pcap
+```
+
+| Option | Purpose |
+|---|---|
+| `-r <file>` | Read a PCAP file instead of monitoring a live interface. |
+| `-C` | Ignore checksum validation when the capture is known to have offload-related checksum artifacts. |
+| `-e <script>` | Execute a specified Zeek script. Review script behavior before use. |
+
+## Command reference
+
+The `-r` example processes a local capture; inspect the installed help for
+options supported by the deployed Zeek release.
+
+## Examples
+
+Running `zeek -r sample.pcap` processes the local capture and writes structured
+logs to the working directory. Check the log timestamps, packet coverage, and
+capture provenance before drawing conclusions.
+
+## Requirements and limitations
+
+Live monitoring requires an approved capture interface and sufficient
+permissions; performance and packet loss depend on sensor capacity. Encrypted
+payloads, capture gaps, unsupported protocols, and script configuration limit
+visibility. Zeek logs are evidence, not proof of malicious intent.
+
+## Additional resources
+
+- [Zeek documentation](https://docs.zeek.org/)
+- [Zeek source repository](https://github.com/zeek/zeek)

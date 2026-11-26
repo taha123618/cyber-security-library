@@ -1,7 +1,14 @@
 # TheHive
 
+## Purpose
+
 TheHive is an open-source security incident response platform for managing
 cases, tasks, evidence, observables, and analyst collaboration.
+
+## Overview
+
+It organizes investigations into case records and connects analyst work with
+alerts, enrichment services, and response integrations.
 
 ## Common SOC uses
 
@@ -39,3 +46,49 @@ cases, tasks, evidence, observables, and analyst collaboration.
 - Keep sensitive data out of shared fields unless the system is approved.
 - Require consistent severity, status, and closure definitions.
 - Back up cases and define retention and deletion procedures.
+
+## Installation and setup
+
+Use the current StrangeBee deployment documentation for supported
+self-managed or hosted editions. Confirm required database, storage,
+authentication, mail, backup, and integration settings for the selected
+version. Restrict case access and configure retention before importing
+production evidence.
+
+## Usage
+
+The standard analyst workflow is through the web interface: create a case,
+assign ownership, add observables and tasks, record evidence, then document
+disposition. Integrations and API endpoints are version-specific; use the
+official API reference rather than copying requests from another deployment.
+
+| Case element | Operational guidance |
+|---|---|
+| Case | Preserve alert identifiers, severity, owner, and source timestamps. |
+| Task | Give each action an owner, status, and due date. |
+| Observable | Record type, source, confidence, and handling restrictions. |
+| Note or attachment | Separate raw evidence from analyst interpretation. |
+
+## Command reference
+
+There is no universal analyst CLI. Use the API reference for the deployed
+version when automating case creation or integration workflows.
+
+## Examples
+
+For a training alert, create a test case, record the alert ID and time range,
+add a synthetic host observable, assign a review task, and close the case with
+a documented disposition. Do not attach real credentials or unrelated
+personal data.
+
+## Requirements and limitations
+
+The selected edition may require a database, object storage, mail delivery,
+TLS, and compatible integrations. API compatibility and feature availability
+vary by release. Case data can contain sensitive indicators and personal
+information; backup, access, export, and deletion controls are essential.
+
+## Additional resources
+
+- [TheHive documentation](https://docs.strangebee.com/)
+- [TheHive project](https://github.com/TheHive-Project/TheHive)

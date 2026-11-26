@@ -1,7 +1,14 @@
 # MISP
 
+## Purpose
+
 MISP is an open-source platform for collecting, storing, correlating, and
 sharing structured threat intelligence.
+
+## Overview
+
+Its event, attribute, object, sighting, and sharing models help teams preserve
+indicator context and control distribution between organizations.
 
 ## Common SOC uses
 
@@ -41,3 +48,48 @@ Typical elements include:
 - Avoid blocking an indicator solely because it appears in external data.
 - Set expiration and review dates.
 - Validate feeds before automatic ingestion or blocking.
+
+## Installation and setup
+
+Use the official MISP deployment documentation for a supported installation
+or hosted instance. Configure authentication, organizations, sharing groups,
+taxonomies, feed schedules, backups, and retention before importing
+operational intelligence. Keep API keys in a secret manager.
+
+## Usage
+
+Analysts typically search or create events in the web interface, review
+attribute provenance and distribution, then share only under the approved
+organization policy. The REST API and automation libraries are versioned;
+consult the API documentation for the instance in use.
+
+| Data item | Review before sharing |
+|---|---|
+| Event | Source, date, threat context, confidence, and distribution. |
+| Attribute | Type, category, value, validity, and to_ids status. |
+| Sighting | Sensor/source, timestamp, and organization visibility. |
+| Feed | Provider, update time, licensing, and import policy. |
+
+## Command reference
+
+Analyst workflows are primarily managed through the web interface; API
+endpoints and automation libraries depend on the deployed version.
+
+## Examples
+
+In a test instance, create an event containing a synthetic indicator, add
+source and confidence metadata, and set distribution to the local organization.
+Verify that the event is not shared externally unless the sharing policy
+explicitly permits it.
+
+## Requirements and limitations
+
+MISP requires compatible server dependencies, storage, scheduled maintenance,
+and controlled access. Indicator quality varies by source and age; an
+indicator match alone is not sufficient to block traffic. Sharing settings,
+feed licensing, and API permissions can affect what users see.
+
+## Additional resources
+
+- [MISP project and documentation](https://www.misp-project.org/documentation/)
+- [MISP source repository](https://github.com/MISP/MISP)

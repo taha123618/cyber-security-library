@@ -19,11 +19,22 @@ is needed to control false positives and performance costs.
 
 ## Installation
 
-Install YARA using the official release or package for the analyst OS.
-Linux distributions commonly provide a `yara` package; macOS users can use
-Homebrew where available. Windows users should use the official release
-instructions. Confirm rule syntax and feature support against the installed
-version. Review rule provenance and version-control changes.
+On Debian-based Linux distributions, install the packaged CLI with:
+
+```bash
+sudo apt install yara
+```
+
+On macOS with Homebrew:
+
+```bash
+brew install yara
+```
+
+For Windows, use the official release or build instructions. Package
+availability and enabled modules vary by platform; confirm the installed
+version and rule compatibility before using a ruleset in production. Review
+rule provenance and version-control changes.
 
 ## Usage
 
@@ -39,9 +50,10 @@ yara --version
 | Option or command | Purpose |
 |---|---|
 | `yara <rules-file> <target>` | Apply a rules file to a file or directory. |
-| `-r` | Recursively scan a directory. |
-| `-s` | Print strings matched by a rule; may expose sensitive content. |
+| `-r` | Recursively scan a directory; recursion is not enabled by default. |
+| `-s` | Print matched strings; may expose sensitive content. |
 | `-m` | Print rule metadata with matches. |
+| `-N` | Do not follow symbolic links while scanning. |
 | `--version` | Print the installed YARA version. |
 
 ## Examples
@@ -55,10 +67,27 @@ matches. It does not modify the samples. Preserve the evidence hashes and
 record the rule-set revision; a match is an indicator for further analysis,
 not attribution or proof of maliciousness.
 
+To check a rules file before scanning, compile it with `yarac`:
+
+```bash
+yarac ./rules/triage.yar /tmp/triage.yarc
+```
+
+Compilation catches syntax and module errors early. Keep compiled rules from
+trusted sources only, and use the explicit compiled-rules option when
+scanning them; otherwise, scan the reviewed source rules directly.
+
+For example, scan the compiled output against an authorized local evidence
+copy with:
+
+```bash
+yara -C -m /tmp/triage.yarc ./case-copy/samples/
+```
+
 ## Recommended workflow
 
 1. Define the detection objective and write a narrowly scoped rule with a unique, descriptive name.
-2. Test the rule against known-positive and known-negative samples in an isolated test corpus.
+2. Compile or validate the rule, then test it against known-positive and known-negative samples in an isolated test corpus.
 3. Review performance and false positives before enabling scheduled or endpoint-wide scanning.
 4. Version the rule, record sample hashes and test results, and monitor detections after deployment.
 

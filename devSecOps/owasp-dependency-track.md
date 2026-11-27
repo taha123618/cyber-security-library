@@ -19,26 +19,49 @@ across builds and releases.
 
 ## Installation
 
-Use the official deployment guide. Protect the server and API keys, integrate
-trusted SBOM producers, and tie each SBOM to an exact build artifact.
+Dependency-Track is a server application with self-managed and hosted
+deployment options. For self-managed use, follow the official deployment
+guide for the selected release and supported container or Kubernetes
+deployment. A typical deployment includes the Dependency-Track API server,
+web frontend, and a supported PostgreSQL database; check the current
+compatibility matrix and sizing guidance before rollout. Configure TLS,
+authentication, backups, storage, and upgrade procedures before importing
+production SBOMs.
+
+Protect administrator accounts and API keys, create scoped automation
+identities, integrate trusted SBOM producers, and tie each SBOM to an exact
+build artifact. Use a test project and non-sensitive SBOM to verify
+processing before connecting CI.
 
 
 
 ## Usage
 
-Use the Dependency-Track interface to create a test project, submit an approved SBOM, and review component and policy findings. Confirm that the SBOM contains no data prohibited from upload.
+Use the web interface to create a project and version that map to a build.
+Submit a supported CycloneDX SBOM through the project upload workflow or a
+scoped API integration, then wait for analysis to complete before reviewing
+components, vulnerabilities, and policy violations. Confirm that the SBOM
+contains no data prohibited from upload.
 
 ## Command reference
 
 | UI area | Purpose |
 |---|---|
-| Projects | Track an application or build component. |
-| Components and vulnerabilities | Review SBOM-derived component risks. |
-| Policies | Evaluate configured organizational policy. |
+| Projects | Track an application or product across explicit versions. |
+| Components | Review SBOM-derived package identities and component metadata. |
+| Vulnerabilities | Review component advisories, analysis status, and affected versions. |
+| Policies | Evaluate configured organizational policy against the inventory. |
+| Portfolio / metrics | Compare risk and component trends across projects. |
+| API keys | Create and rotate scoped keys for automation. |
 
 ## Examples
 
-In a test project, submit a non-sensitive SBOM and review the resulting component inventory and policy status. Record the SBOM version and project identity.
+In a test project, submit a non-sensitive CycloneDX SBOM generated from a
+sample build. Confirm that Dependency-Track associates it with the intended
+project version, wait for the analysis status to complete, then review the
+component inventory and policy status. Record the SBOM digest, project
+identity, and server version. A missing component can indicate an incomplete
+SBOM or unresolved package identifier, not necessarily a platform failure.
 
 ## Recommended workflow
 

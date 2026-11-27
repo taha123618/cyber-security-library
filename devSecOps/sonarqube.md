@@ -19,27 +19,61 @@ analysis rather than proving the absence of defects.
 
 ## Installation
 
-Follow the official deployment guide and select a supported edition and
-hosting model. Secure the server, configure project tokens with least
-privilege, and plan upgrades and backups.
+Choose SonarQube Server or SonarQube Cloud and follow the official
+deployment guide for the selected edition. Self-managed Server requires a
+supported operating system, Java/runtime and database versions for that
+release, persistent storage, and a supported installation method such as
+the official container image or package. Do not expose an evaluation
+instance publicly.
+
+Install the matching scanner for the project's build system. For local
+development, the SonarScanner CLI can be installed from the official
+release for Linux, macOS, or Windows; Maven and Gradle projects can use
+their documented scanner integrations instead. Secure the server, use
+project-scoped tokens with minimum permissions, and plan upgrades and
+backups.
 
 
 
 ## Usage
 
-Use the SonarQube project interface to review analysis status, quality profiles, security findings, and Quality Gate results. Configure scanner access through an approved CI identity and protect tokens.
+For a simple CLI scan, define a project key and source directory, configure
+the server URL, and pass an analysis token through the supported secret
+environment variable or CI secret store. A scanner analyzes the checked-out
+source; it does not deploy or execute the application. Review analysis
+completion and the Quality Gate in SonarQube rather than assuming the CLI
+exit alone means all expected files were analyzed.
 
 ## Command reference
 
-| UI area | Purpose |
+| Scanner property or UI area | Purpose |
 |---|---|
+| `sonar.projectKey` | Stable project identifier used to associate analyses. |
+| `sonar.sources` | Source directories included in analysis. |
+| `sonar.host.url` | SonarQube Server URL for a self-managed deployment. |
+| `SONAR_TOKEN` | Recommended environment variable for a scanner token; store it as a secret. |
 | Projects | Review project and analysis history. |
 | Rules and quality profiles | Manage the checks applied to a project. |
 | Issues and Quality Gate | Triage findings and release status. |
 
 ## Examples
 
-Open a test project after a CI analysis and review one finding with its source location and rule. Verify the analyzed commit and Quality Gate before treating the result as release evidence.
+From a test repository with the matching SonarScanner installed, run:
+
+```bash
+SONAR_TOKEN="$SONAR_TOKEN" sonar-scanner \
+  -Dsonar.projectKey=sample-app \
+  -Dsonar.sources=src \
+  -Dsonar.host.url=http://localhost:9000
+```
+
+This submits source analysis for `src` to a local test server. In practice,
+inject `SONAR_TOKEN` from a secret manager or CI secret rather than typing
+or echoing it in a shell; confirm `src` is the intended source set and
+exclude generated or vendored content using the project's reviewed
+configuration. Open the resulting analysis in the UI and review a finding's
+source location and rule. Verify the analyzed commit and Quality Gate before
+treating the result as release evidence.
 
 ## Recommended workflow
 

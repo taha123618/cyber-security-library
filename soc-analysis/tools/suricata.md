@@ -52,11 +52,18 @@ Use the local configuration test before starting or reloading a sensor:
 suricata -T -c /etc/suricata/suricata.yaml
 ```
 
+For offline analysis, process a verified sample capture and direct generated
+logs to a separate case directory. Offline PCAP analysis does not require
+live-interface capture privileges, but it can still generate sensitive
+event data.
+
 | Option | Purpose |
 |---|---|
 | `-T` | Test configuration and exit. |
 | `-c <file>` | Select the configuration file. |
 | `--build-info` | Display build features and capture backend information. |
+| `-r <file>` | Read a PCAP file for offline analysis. |
+| `-l <directory>` | Write logs and outputs to a selected directory. |
 
 ## Command reference
 
@@ -65,10 +72,19 @@ deployment. Check the installed version's help for additional options.
 
 ## Examples
 
-The configuration test should report whether the configuration and referenced
-rules can be loaded. A successful test does not confirm that the sensor sees
-the intended traffic; check interface selection, packet counters, and event
-logs separately.
+```bash
+mkdir -p ./case-output
+suricata -r ./case-copy/sample.pcap \
+  -c /etc/suricata/suricata.yaml \
+  -l ./case-output
+```
+
+This analyzes a local capture copy using the selected configuration and
+writes generated logs under `case-output`. Review `eve.json` for structured
+events and check `stats.log` or equivalent statistics for packet loss.
+Configuration testing with `-T` reports whether configuration and rules
+load; neither a successful test nor empty alert output confirms that a live
+sensor sees the intended network traffic.
 
 ## Requirements and dependencies
 

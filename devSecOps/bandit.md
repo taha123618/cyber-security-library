@@ -39,7 +39,7 @@ reports. Start with the installed command's help and choose the project's
 actual source path:
 
 ```bash
-bandit --help
+bandit -r ./src -f json -o ./reports/bandit.json
 ```
 
 ## Command reference
@@ -51,16 +51,21 @@ bandit --help
 | `-o <file>` | Write results to a file. |
 | `-c <file>` | Load project configuration. |
 | `-ll` | Report findings at medium severity and above. |
+| `-ii` | Report findings at medium confidence and above. |
+| `-s <test IDs>` | Skip specific checks; document and review any exclusions. |
 
 ## Examples
 
 ```bash
-bandit -r ./src
+bandit -r ./src -f json -o ./reports/bandit.json
 ```
 
-Scans Python files under `./src` and prints rule matches. It does not execute
-the application or contact external systems. Choose severity and confidence
-filters in consultation with the team's triage policy.
+Scans Python files under `./src` and writes machine-readable findings to the
+reports directory. Create that directory before running if it does not
+exist. The command does not execute the application or contact external
+systems. Review the report for the affected file, line, and rule ID; choose
+severity and confidence filters in consultation with the team's triage
+policy. Do not ignore a finding solely because a filter would hide it.
 
 ## Recommended workflow
 
@@ -79,8 +84,10 @@ store reports as build artifacts with appropriate access restrictions.
 
 Static rules can miss runtime behavior and may report patterns that are safe
 in the application's context. Python-version support and plugin/rule coverage
-affect results. Review findings against the exact revision and avoid broad
-exclusions that hide issues in future changes.
+affect results. Review findings against the exact revision and rule ID.
+If a result appears inconsistent, confirm the same interpreter, Bandit
+version, configuration file, and scanned source set before changing a
+suppression; avoid broad exclusions that hide issues in future changes.
 
 ## Additional resources
 

@@ -33,12 +33,11 @@ to any full reports.
 ## Usage
 
 Gitleaks has separate modes for scanning a working directory and Git history.
-Use it only on repositories you are authorized to review. Check the version
-and command syntax before integrating it into a pipeline:
+Use it only on repositories you are authorized to review. A working-tree
+scan can be run with:
 
 ```bash
-gitleaks version
-gitleaks --help
+gitleaks dir . --redact
 ```
 
 ## Command reference
@@ -50,6 +49,8 @@ gitleaks --help
 | `--redact` | Redact detected secret values from output. |
 | `--report-format <format>` | Select a supported report format. |
 | `--report-path <file>` | Write the report to a designated path. |
+| `--config <file>` | Use a reviewed rules/configuration file. |
+| `--baseline-path <file>` | Compare findings against a reviewed baseline where supported. |
 
 ## Examples
 
@@ -60,7 +61,9 @@ gitleaks dir . --redact
 Scans the current working tree and redacts detected secret values in output.
 To review history, use the `git` mode described by the installed version.
 If a real credential is identified, revoke it first; do not rely on deleting
-or rewriting a commit to invalidate it.
+or rewriting a commit to invalidate it. In CI, scan the intended checkout
+and preserve redacted reports; use a baseline only to manage known legacy
+findings, not to suppress new results silently.
 
 ## Recommended workflow
 
@@ -79,10 +82,10 @@ surrounding context may still be sensitive even when values are redacted.
 ## Limitations and troubleshooting
 
 Pattern matching can miss secrets encoded or transformed in unusual ways and
-can flag test fixtures. Review findings against the exact commit and avoid
-adding broad allowlists that conceal future incidents. A repository scan does
-not revoke or rotate credentials; use the organization's secret response
-process.
+can flag test fixtures. Review findings against the exact commit and
+surrounding file context without copying secret values into tickets. Avoid
+broad allowlists that conceal future incidents. A repository scan does not
+revoke or rotate credentials; use the organization's secret response process.
 
 ## Additional resources
 

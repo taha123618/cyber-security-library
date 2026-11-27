@@ -20,17 +20,23 @@ approved offline audits and protect any recovered credential material.
 ## Installation
 
 Use the official Openwall installation instructions and select a supported
-build. Keep test hashes in a restricted workspace and document the authorized
-source and retention period.
+build. On Debian-derived Linux distributions the package is commonly
+available as `john`; on macOS, use the official Homebrew formula if
+available for the selected build. Windows users should use a verified
+official or trusted distribution release and review its supported hash
+formats. The Jumbo and core builds have different features and format
+coverage. Keep test hashes in a restricted workspace and document the
+authorized source and retention period.
 
 
 
 ## Usage
 
-List supported hash formats without attempting password guesses:
+Inspect the build and its format support without attempting password guesses:
 
 ```bash
 john --list=formats
+john --list=build-info
 ```
 
 ## Command reference
@@ -38,14 +44,19 @@ john --list=formats
 | Command | Purpose |
 |---|---|
 | `john --list=formats` | List supported hash formats; does not attempt guesses. |
+| `john --list=build-info` | Show build details supported by the installed version. |
+| `john --help` | Display general usage information. |
 
 ## Examples
 
 ```bash
 john --list=formats
+john --list=build-info
 ```
 
-List hash formats supported by the installed John the Ripper build.
+These commands print format and build information only; neither accepts a
+hash file nor attempts password guesses. Verify that a required format is
+available in the installed build before preparing an approved offline audit.
 
 ## Recommended workflow
 
@@ -65,9 +76,11 @@ for the audit and protect both input and output files.
 
 Audit results depend on the exact hash format, parameters, build features,
 hardware, and approved time budget. Some formats require extra metadata or
-configuration to interpret. Report aggregate policy weaknesses, not plaintext
-credentials; rotate any credential inadvertently recovered during an
-authorized exercise.
+configuration to interpret. Unsupported-format messages commonly indicate a
+core/Jumbo feature difference or incorrect input identification; validate
+the format using test material and official documentation. Report aggregate
+policy weaknesses, not plaintext credentials; rotate any credential
+inadvertently recovered during an authorized exercise.
 
 ## Additional resources
 

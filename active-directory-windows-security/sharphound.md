@@ -19,24 +19,39 @@ relationship types are represented.
 
 ## Installation
 
-Use the official repository and BloodHound documentation for supported
-versions and deployment. Agree on collection scope and method with directory
-administrators before use.
+SharpHound is a Windows collector intended to produce data for BloodHound.
+Use the collector release distributed by the official BloodHound Community
+Edition deployment or the official SpecterOps release page, and match it to
+the server version documented as compatible. Verify the download source and
+record its version and hash. Do not copy collector binaries from an
+untrusted endpoint or shared file host.
+
+The collector does not require installing a permanent Windows service for
+basic collection workflows. Run only on an approved assessment workstation
+or designated test system, and obtain directory-owner approval for the
+identity, collection categories, target domain, time window, and data
+handling plan before use.
 
 
 
 ## Usage
 
-SharpHound is a command-line collector. Review the current release documentation
-for supported collection options and permissions before running it. Use only an
-approved domain and collection scope; do not collect from production without
-written authorization.
+SharpHound is a command-line collector. Review the current release
+documentation for supported collection options, output behavior, and
+permissions before running it. The output archive contains sensitive
+directory relationships; transfer it directly to the approved BloodHound
+workspace over an access-controlled channel and remove temporary copies
+according to the retention policy. Use only an approved domain and
+collection scope; do not collect from production without written
+authorization.
 
 ## Command reference
 
 | Command | Purpose |
 |---|---|
 | `SharpHound.exe --help` | Display the installed collector's supported options without collecting directory data. |
+| Release notes | Check collector/server compatibility, supported collection options, and version-specific changes. |
+| Output archive | Treat as sensitive identity data; verify provenance and transfer through approved storage. |
 
 ## Examples
 
@@ -45,8 +60,13 @@ SharpHound.exe --help
 ```
 
 The command prints the options supported by that release and exits without
-collecting data. For actual collection, follow the official documentation and
-the approved scope rather than copying parameters from an unrelated environment.
+collecting data. In a lab workflow, first verify that the collector release
+matches the BloodHound server, then import a pre-generated sample dataset
+into the approved workspace and confirm that its timestamp and domain are
+visible. This validates the import and analysis path without collecting live
+directory data. For any approved collection, follow the official
+documentation and assessment plan rather than copying parameters from an
+unrelated environment.
 
 ## Recommended workflow
 
@@ -65,9 +85,12 @@ environment in the official release notes.
 ## Limitations and troubleshooting
 
 Collection completeness depends on selected collection methods, directory
-topology, permissions, and version compatibility. Data may expose sensitive
-users, computers, groups, and relationships. Validate results with identity
-owners; do not broaden permissions or scope to fill gaps.
+topology, permissions, endpoint reachability, and version compatibility.
+Some relationships may be absent because access was unavailable or a
+collection category was not selected. Data may expose sensitive users,
+computers, groups, and relationships. Validate results with identity owners;
+do not broaden permissions or scope to fill gaps. Compare collection time
+with recent directory changes before treating graph results as current.
 
 ## Additional resources
 

@@ -20,34 +20,44 @@ driver support determine sensor visibility.
 ## Installation
 
 Install Kismet using the official packages for the selected operating
-system. Linux sensor deployments require supported capture sources and
-drivers; macOS and Windows support varies by hardware and release. Follow the
-official package repository or build instructions, then configure the web
-interface with authentication and TLS before exposing it beyond localhost.
+system. On Debian-derived Linux systems, use the official Kismet repository
+and package instructions for the current release; package names and
+repository setup can differ from the base distribution. Linux sensor
+deployments require supported capture sources and drivers; macOS and Windows
+support varies by hardware and release. Follow the official package
+repository or build instructions, then configure the web interface with
+authentication and TLS before exposing it beyond localhost.
+
+Use a dedicated sensor machine or lab VM with a compatible adapter. Confirm
+that the adapter and driver support the intended passive capture mode before
+deployment; do not assume an ordinary laptop wireless interface can provide
+all monitor features.
 
 ## Usage
 
 Use the web interface to manage data sources, review devices and alerts, and
 export approved capture data. Configure only authorized radios and networks.
 Confirm the interface, channel plan, and capture mode before enabling a
-sensor.
+sensor. Check system status and data-source packet counters to determine
+whether a lack of observations reflects a quiet channel or a sensor problem.
 
 ## Command reference
 
 | UI area | Purpose |
 |---|---|
-| Devices | Review observed wireless devices. |
-| Packets and alerts | Examine capture metadata and detection events. |
-| Data sources | Confirm the selected interface and sensor configuration. |
-| System status | Review sensor health and packet-source status. |
+| Devices | Review observed wireless devices and first/last-seen times. |
+| Packets and alerts | Examine capture metadata and configured detection events. |
+| Data sources | Confirm the selected interface, channels, and sensor configuration. |
+| System status | Review sensor health, packet-source status, and dropped packets. |
 | Logs and exports | Manage local logs and case-approved exports. |
 
 ## Examples
 
-In a shielded lab, configure a passive source using a lab adapter, then review
-the device list and sensor status in the UI. Verify the capture timestamp and
-interface metadata before using or exporting the records. Do not probe or
-capture nearby third-party networks.
+In a shielded lab, configure a passive source using a lab adapter and a
+defined channel plan. Review the device list and sensor status in the UI;
+verify the capture timestamp, interface metadata, and packet counters before
+using or exporting records. This is passive observation only. Do not probe
+or capture nearby third-party networks.
 
 ## Recommended workflow
 
@@ -65,9 +75,10 @@ limited to authorized analysts; secure the web interface and database.
 ## Limitations and troubleshooting
 
 Coverage depends on radio hardware, driver, source configuration, and
-location. Sensor logs can contain persistent device identifiers and personal
-data. Limit retention and access, and do not increase capture scope to
-troubleshoot missing observations.
+location. Channel-hopping can miss short-lived activity, and signal
+conditions affect detection range. Sensor logs can contain persistent device
+identifiers and personal data. Limit retention and access, and do not
+increase capture scope to troubleshoot missing observations.
 
 ## Additional resources
 

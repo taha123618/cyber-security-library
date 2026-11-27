@@ -40,7 +40,7 @@ version-specific help and run against a reviewed directory; cloud credentials
 are not necessary for static local-file checks:
 
 ```bash
-checkov --help
+checkov -d ./infrastructure --framework terraform
 ```
 
 ## Command reference
@@ -51,17 +51,20 @@ checkov --help
 | `--framework <name>` | Limit analysis to a supported IaC framework. |
 | `-f <file>` | Scan a specific file. |
 | `--output <format>` | Select a supported output format. |
+| `--output-file-path <path>` | Select a directory and file name for supported report formats. |
 | `--soft-fail` | Report findings without failing the process; use only when policy allows. |
 
 ## Examples
 
 ```bash
-checkov -d .
+checkov -d ./infrastructure --framework terraform
 ```
 
-Scans local files in the current directory and reports supported policy
+Scans the local `infrastructure` directory using Terraform checks and reports supported policy
 findings. This static scan does not query a cloud account. Review each
 finding against the deployment context and the policy version used.
+The directory may contain multiple IaC frameworks; use the framework option
+to make the scope explicit and avoid interpreting skipped files as passing.
 
 ## Recommended workflow
 

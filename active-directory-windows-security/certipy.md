@@ -33,6 +33,9 @@ On Windows, create and activate a virtual environment using the platform's
 Python commands before installing `certipy-ad`. Check the repository for
 supported Python versions and release-specific dependencies. Keep the
 environment and any collected output restricted to the assessment team.
+If the package is installed from source or a release artifact, verify the
+publisher and version first; do not install it into a domain controller or
+other production server.
 
 ## Usage
 
@@ -51,6 +54,7 @@ certipy -h
 | `certipy -h` | List top-level subcommands and global options. |
 | `certipy <subcommand> -h` | Display options for a specific subcommand without running an assessment. |
 | `certipy find -h` | Review documented discovery options before an approved, scoped review. |
+| Release notes | Check supported Python versions and changes to discovery/reporting syntax. |
 
 ## Examples
 
@@ -62,6 +66,10 @@ Displays the discovery subcommand's help only; it does not connect to a
 directory. Any actual directory query requires written authorization, a
 designated test identity, and approval from the directory owner. This guide
 does not include certificate abuse or credential-access procedures.
+For a defensive configuration review, record the AD CS hosts and template
+scope provided by the PKI owner, then compare any authorized inventory
+report with the organization's certificate issuance baseline. Confirm
+findings with the PKI owner before classifying a template as risky.
 
 ## Recommended workflow
 

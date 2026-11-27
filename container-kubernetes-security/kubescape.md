@@ -39,7 +39,7 @@ cluster. Prefer local manifests or a disposable cluster while learning the
 tool. Check the installed command syntax:
 
 ```bash
-kubescape --help
+kubescape scan ./k8s/
 ```
 
 ## Command reference
@@ -50,6 +50,7 @@ kubescape --help
 | `kubescape scan --help` | Show scan options and supported input types. |
 | `--format <format>` | Select an output format where supported by the installed version. |
 | `--verbose` | Include more diagnostic output. |
+| Framework selection | Choose supported frameworks such as NSA, CIS, or MITRE ATT&CK as appropriate to the release. |
 
 ## Examples
 
@@ -60,6 +61,8 @@ kubescape scan ./k8s/
 Scans the local manifests under `./k8s/` and reports findings against the
 selected framework. It does not connect to a Kubernetes cluster. Review
 findings in the context of admission policies and deployment configuration.
+Check the scan summary for files parsed and controls skipped, and save the
+report with the commit identifier so developers can reproduce the result.
 
 ## Recommended workflow
 

@@ -19,24 +19,37 @@ review both before using them on a case system.
 
 ## Installation
 
-Obtain KAPE and modules from the official maintainer resources. Verify the
-download, review module behavior, and use approved collection media and
-procedures.
+KAPE is a Windows utility distributed through Eric Zimmerman's official
+tools resources. Download the release and its target/module packages from
+the official source, verify their hashes or signatures where published, and
+record versions in the case notes. KAPE is portable and typically runs from
+an approved analysis workstation or collection media; it is not a Linux or
+macOS-native collector.
+
+Keep the executable, target definitions, and processing modules together
+as a versioned set. Review the definition files before use because targets
+determine which artifacts are collected and modules can launch parsers or
+write derived data.
 
 
 
 ## Usage
 
-KAPE supports command-line and graphical workflows. Review the current
-maintainer documentation for collection targets, modules, and syntax. Use a
-forensic copy or an approved collection plan; do not run collection modules
-against evidence outside the case scope.
+KAPE supports command-line and graphical workflows. Collection targets
+specify artifact sources; processing modules specify tools that can parse or
+transform collected artifacts. Review the current maintainer documentation
+for target/module selection and syntax. Use a forensic copy or an approved
+collection plan; do not run collection modules against evidence outside the
+case scope.
 
 ## Command reference
 
 | Command | Purpose |
 |---|---|
 | `kape.exe --help` | Display release-specific usage information; it does not collect artifacts. |
+| KAPE GUI | Select source, destination, targets, and modules through the graphical workflow. |
+| Targets | Define artifact categories and sources to collect. |
+| Modules | Define post-collection processing actions. |
 | `kape.exe` | Starts the tool; review its documented options before selecting a source, target, or module. |
 
 ## Examples
@@ -46,8 +59,11 @@ kape.exe --help
 ```
 
 Review the usage output and confirm the installed release before creating a
-case-specific collection command. Collection examples are intentionally omitted
-because source and destination choices affect evidence integrity.
+case-specific collection plan. In the GUI, inspect the source and destination,
+select only case-approved targets, and leave processing modules disabled until
+their behavior and dependencies are understood. Collection examples are
+intentionally omitted because source and destination choices affect evidence
+integrity; validate the plan on a test image first.
 
 ## Recommended workflow
 
@@ -67,9 +83,11 @@ and case evidence-handling procedures before acquisition.
 
 KAPE's results depend on target and module definitions, Windows version,
 permissions, and collection time. Collection can alter system state and
-miss artifacts not included by the chosen targets. Validate module behavior,
-record command configuration, and preserve chain-of-custody documentation;
-do not rerun with broader collection on original evidence.
+miss artifacts not included by the chosen targets. Modules may require
+separate binaries or runtimes and can produce derived output that differs
+from original evidence. Validate module behavior, record command
+configuration, and preserve chain-of-custody documentation; do not rerun
+with broader collection on original evidence.
 
 ## Additional resources
 

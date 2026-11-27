@@ -44,8 +44,10 @@ autorunsc.exe -?
 | `autorunsc.exe -?` | Display Autorunsc options. |
 | `autorunsc.exe -a * -c` | List autorun categories in CSV format from the local host. |
 | `sigcheck.exe -h <file>` | Display hashes for a local file. |
-| Process Explorer | Inspect processes and loaded modules in the GUI. |
-| Process Monitor | Capture local file, registry, and process activity. |
+| Process Explorer | Inspect process trees, signatures, handles, and loaded modules in the GUI. |
+| Process Monitor | Capture local file, registry, and process activity with configurable filters. |
+| TCPView | Review local TCP/UDP endpoints and the owning process. |
+| Autoruns | Review configured startup and sign-in locations. |
 
 ## Examples
 
@@ -56,6 +58,10 @@ autorunsc.exe -a * -c
 Produces a CSV inventory of autostart entries on the local Windows endpoint.
 Review the output in the context of the installed software baseline; do not
 disable entries before preserving evidence and confirming ownership.
+For a specific file, `sigcheck.exe -h <path>` can report its hashes; use an
+approved local sample and compare the result with a trusted reference. A
+hash match supports file identification but does not establish that the file
+is benign.
 
 ## Recommended workflow
 

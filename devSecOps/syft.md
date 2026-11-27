@@ -35,7 +35,7 @@ Syft can catalog a local directory, archive, or container image. Use an
 approved local artifact and record its digest alongside the generated SBOM:
 
 ```bash
-syft --help
+syft dir:. -o cyclonedx-json=./reports/sbom.cdx.json
 ```
 
 ## Command reference
@@ -47,16 +47,20 @@ syft --help
 | `-o <format>` | Select an SBOM format such as SPDX JSON or CycloneDX JSON. |
 | `--file <path>` | Write output to a file. |
 | `--scope <scope>` | Select package cataloging scope where supported. |
+| `version` | Display version and build metadata for the installed binary. |
 
 ## Examples
 
 ```bash
-syft dir:.
+mkdir -p reports
+syft dir:. -o cyclonedx-json=./reports/sbom.cdx.json
 ```
 
-Creates an SBOM from the current local directory and writes the default
-human-readable output to the terminal. For CI, select a machine-readable
-format and store the SBOM with the exact source revision or image digest.
+Catalogs the current local directory and writes a CycloneDX JSON SBOM to
+`reports/sbom.cdx.json`. Review the output for expected package ecosystems
+and metadata, then attach the source revision or immutable image digest.
+The inventory is descriptive and does not itself assess known
+vulnerabilities.
 
 ## Recommended workflow
 
@@ -74,10 +78,13 @@ unless policy permits their collection.
 
 ## Limitations and troubleshooting
 
-Package discovery depends on the artifact contents, language ecosystem, and
-cataloger coverage. An SBOM can omit dynamically downloaded or runtime-only
-components and does not prove the artifact is safe. Validate the output
-format and bind it to a digest to avoid mixing inventories across builds.
+Package discovery depends on artifact contents, language ecosystem, and
+cataloger coverage. An SBOM can omit dynamically downloaded, vendored, or
+runtime-only components and does not prove the artifact is safe. Validate
+the chosen output format and bind it to a digest to avoid mixing inventories
+across builds. If a package is missing, verify that the relevant files were
+included in the source or image and consult the cataloger coverage for the
+installed Syft version.
 
 ## Additional resources
 

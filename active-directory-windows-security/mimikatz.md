@@ -19,9 +19,15 @@ security software commonly monitors or blocks it.
 
 ## Installation
 
-Review the official source and release information. Treat downloaded
-artifacts as sensitive, verify provenance, and use only a disposable lab
-approved for this test.
+Mimikatz is a Windows security research utility. Obtain source or a release
+only from the official repository, verify the release provenance, and review
+the exact build and operating-system requirements before use. If compiling
+from source, use an isolated Windows build environment and the documented
+toolchain; do not download repackaged copies from file-sharing sites.
+
+Use a disposable Windows VM with a clean snapshot, synthetic identities,
+and no route to production. Security products may detect or quarantine the
+tool; do not disable endpoint protections to make it run.
 
 
 
@@ -30,21 +36,31 @@ approved for this test.
 Mimikatz is an interactive Windows command-line utility, not a hosted
 dashboard. Because its commands can access credential material, this guide
 does not provide operational command sequences. Use it only in a disposable,
-isolated lab with synthetic accounts and a written test plan.
+isolated lab with synthetic accounts and a written test plan. Before any
+exercise, define the defensive control to verify, the event source expected
+to record it, and the rollback procedure. Prefer vendor-provided attack
+simulations or benign test events when they can validate the same control
+without handling credential material.
 
 ## Command reference
 
 | Reference | Purpose |
 |---|---|
-| Official project documentation | Review the release-specific syntax and behavior before an approved lab exercise. |
-| No general-purpose safe command | Do not run credential-access commands on production systems or real user data. |
+| Official project documentation | Review release provenance and behavior before a tightly controlled lab exercise. |
+| Windows security policy | Review Credential Guard, LSA protection, and related hardening configuration. |
+| Endpoint detection console | Verify that approved test events generate the expected telemetry and alert. |
+| No general-purpose safe command | This guide omits commands that access credential material. |
 
 ## Examples
 
 No execution example is included because even apparently diagnostic commands
-can interact with sensitive authentication material. For defensive validation,
-use a vendor-supported simulation or a disposable lab, then verify the expected
-telemetry in endpoint protection and audit logs.
+can interact with sensitive authentication material. For a defensive
+validation exercise, review the lab's Credential Guard and LSA protection
+policy, generate a vendor-supported benign simulation if available, and
+confirm the expected event and alert in endpoint protection and Windows
+security logs. Record the event identifiers, policy state, OS build, and
+endpoint product version; this checks control visibility without accessing
+real credentials.
 
 ## Recommended workflow
 
@@ -62,14 +78,18 @@ official project before use.
 
 ## Limitations and troubleshooting
 
-Behavior depends on Windows protections, system configuration, and tool
-version. Security products may block or alert on execution. Unexpected results
-should be investigated in the lab; do not disable protections or broaden access
-to make a test succeed.
+Behavior depends on Windows protections, system configuration, account
+context, and tool version. Security products may block or alert on execution.
+Unexpected results should be investigated in the lab by reviewing policy,
+event forwarding, and product health; do not disable protections or broaden
+access to make a test succeed. Results from a single lab build do not
+establish that every production endpoint has equivalent protection.
 
 ## Additional resources
 
 - [Mimikatz repository](https://github.com/gentilkiwi/mimikatz)
+- [Microsoft Credential Guard](https://learn.microsoft.com/windows/security/identity-protection/credential-guard/)
+- [Microsoft Local Security Authority protection](https://learn.microsoft.com/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)
 
 ## Safety
 

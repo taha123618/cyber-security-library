@@ -45,35 +45,44 @@ records that can be correlated with other security telemetry.
 
 ## Installation
 
-Install a supported Zeek release using the official platform instructions.
-Validate the build, scripts, capture interface, and log destination before
-deployment. For PCAP analysis, work from a verified copy and use a separate
-case directory for generated logs.
+Install a supported Zeek release using the official platform instructions;
+pre-built packages are available for common Unix-like systems. Validate the
+build and scripts before deployment. For PCAP analysis, work from a verified
+copy and use a clean case directory so generated logs are not mixed with
+existing evidence.
 
 ## Usage
 
-Analyze an approved local capture with:
+Analyze an approved local capture from a clean output directory:
 
 ```bash
-zeek -r sample.pcap
+mkdir -p ./zeek-output
+cd ./zeek-output
+zeek -r ../sample.pcap LogAscii::use_json=T
 ```
+
+Zeek writes structured JSON logs, including `conn.log`, to the current
+directory. The connection `uid` can be used to correlate related records
+across protocol logs.
 
 | Option | Purpose |
 |---|---|
 | `-r <file>` | Read a PCAP file instead of monitoring a live interface. |
 | `-C` | Ignore checksum validation when the capture is known to have offload-related checksum artifacts. |
 | `-e <script>` | Execute a specified Zeek script. Review script behavior before use. |
+| `LogAscii::use_json=T` | Write ASCII log output in JSON format. |
 
 ## Command reference
 
-The `-r` example processes a local capture; inspect the installed help for
-options supported by the deployed Zeek release.
+The `-r` example processes a local capture; inspect the installed help and
+official documentation for options supported by the deployed Zeek release.
 
 ## Examples
 
-Running `zeek -r sample.pcap` processes the local capture and writes structured
-logs to the working directory. Check the log timestamps, packet coverage, and
-capture provenance before drawing conclusions.
+Running Zeek against a local capture produces structured connection and
+protocol logs without printing one line per packet to the terminal. Check the
+log timestamps, packet coverage, and capture provenance before drawing
+conclusions.
 
 ## Requirements and dependencies
 
